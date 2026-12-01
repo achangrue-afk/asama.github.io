@@ -1,0 +1,2806 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Pre O-NET ภาษาไทย ป.6 - คลังข้อสอบ 100 ข้อ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        reading: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            pink: '#FF85A1',
+                            pinkLight: '#FFF0F3',
+                            blue: '#64B5F6',
+                            blueLight: '#E3F2FD',
+                            mint: '#4DB6AC',
+                            mintLight: '#E0F2F1',
+                            yellow: '#FFD54F',
+                            yellowLight: '#FFF8E1',
+                            purple: '#9575CD',
+                            purpleLight: '#EDE7F6',
+                        }
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 2.5s infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'shake': 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both',
+                        'pop': 'pop 0.3s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(4px, 0, 0)' }
+                        },
+                        pop: {
+                            '0%': { transform: 'scale(0.95)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #FFF5F7 0%, #F0F7FF 50%, #F3F0FF 100%);
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 10px 25px -5px rgba(149, 117, 205, 0.12), 0 8px 10px -6px rgba(149, 117, 205, 0.08);
+        }
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+        }
+        .choice-card {
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .choice-card:active {
+            transform: scale(0.98);
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D1C4E9;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-700 antialiased selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 w-11/12 max-w-sm"></div>
+
+    <!-- Main Mobile App Container -->
+    <div class="max-w-lg mx-auto min-h-screen flex flex-col px-4 py-3 sm:py-5 relative">
+
+        <!-- ==================== 1. HOME SCREEN ==================== -->
+        <section id="screen-home" class="flex-1 flex flex-col justify-between animate-pop">
+            <!-- Top Header Bar -->
+            <div class="flex justify-between items-center mb-2">
+                <span class="inline-flex items-center gap-1.5 bg-white/90 px-3 py-1.5 rounded-full text-xs font-semibold text-purple-600 shadow-sm border border-purple-100">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    คลังข้อสอบ <span id="bank-count-badge">100</span> ข้อ
+                </span>
+                <button onclick="openManageModal()" class="inline-flex items-center gap-1.5 bg-white/95 hover:bg-white text-slate-600 px-3.5 py-1.5 rounded-full text-xs font-medium shadow-sm border border-slate-200 transition active:scale-95">
+                    <span>⚙️</span> จัดการ/เพิ่มข้อสอบ
+                </button>
+            </div>
+
+            <!-- Hero Mascot & Title Card -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 text-center relative overflow-hidden my-1.5">
+                <div class="absolute -top-10 -left-10 w-32 h-32 bg-pink-200/40 rounded-full blur-xl"></div>
+                <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-blue-200/40 rounded-full blur-xl"></div>
+
+                <!-- Cute Thai Student & Owl Mascot SVG -->
+                <div class="w-28 h-28 mx-auto mb-2 animate-float relative">
+                    <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+                        <circle cx="100" cy="105" r="82" fill="#FFF0F5" stroke="#FFD6E7" stroke-width="4"/>
+                        <path d="M35 45 L38 52 L45 55 L38 58 L35 65 L32 58 L25 55 L32 52 Z" fill="#FFD54F"/>
+                        <path d="M165 40 L167 45 L172 47 L167 49 L165 54 L163 49 L158 47 L163 45 Z" fill="#64B5F6"/>
+                        
+                        <ellipse cx="100" cy="118" rx="48" ry="44" fill="#9575CD"/>
+                        <ellipse cx="100" cy="124" rx="34" ry="32" fill="#EDE7F6"/>
+                        
+                        <path d="M62 82 L55 62 L78 75 Z" fill="#7E57C2"/>
+                        <path d="M138 82 L145 62 L122 75 Z" fill="#7E57C2"/>
+                        
+                        <path d="M68 72 L100 58 L132 72 L100 84 Z" fill="#FF85A1"/>
+                        <circle cx="100" cy="70" r="4" fill="#FFD54F"/>
+                        <path d="M128 73 L134 88" stroke="#FFD54F" stroke-width="3" stroke-linecap="round"/>
+
+                        <circle cx="82" cy="102" r="15" fill="#FFFFFF"/>
+                        <circle cx="118" cy="102" r="15" fill="#FFFFFF"/>
+                        <circle cx="84" cy="102" r="8" fill="#2D3748"/>
+                        <circle cx="116" cy="102" r="8" fill="#2D3748"/>
+                        <circle cx="87" cy="99" r="3" fill="#FFFFFF"/>
+                        <circle cx="119" cy="99" r="3" fill="#FFFFFF"/>
+
+                        <ellipse cx="66" cy="114" rx="7" ry="4" fill="#FF85A1" opacity="0.6"/>
+                        <ellipse cx="134" cy="114" rx="7" ry="4" fill="#FF85A1" opacity="0.6"/>
+
+                        <path d="M95 110 L105 110 L100 119 Z" fill="#FFB74D"/>
+
+                        <path d="M55 142 Q100 152 100 152 Q100 152 145 142 L140 168 Q100 176 100 176 Q100 176 60 168 Z" fill="#4DB6AC"/>
+                        <path d="M60 138 Q100 148 100 148 Q100 148 140 138 L136 162 Q100 170 100 170 Q100 170 64 162 Z" fill="#FFFFFF"/>
+                        <line x1="100" y1="148" x2="100" y2="170" stroke="#CBD5E1" stroke-width="2"/>
+                        <text x="73" y="158" font-family="Prompt" font-size="11" font-weight="bold" fill="#FF85A1">ก ข</text>
+                        <text x="110" y="158" font-family="Prompt" font-size="10" font-weight="bold" fill="#64B5F6">ป.6</text>
+                    </svg>
+                </div>
+
+                <div class="inline-block bg-gradient-to-r from-pink-500 to-purple-500 text-white text-[11px] font-bold px-3 py-0.5 rounded-full mb-1.5 shadow-sm">
+                    ✨ ตะลุยคลังข้อสอบ 100 ข้อ ไม่ซ้ำรอบเดิม ✨
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 tracking-tight">
+                    Pre O-NET <span class="text-pink-500">ภาษาไทย ป.6</span>
+                </h1>
+
+                <!-- Smart Progress Tracker Bar (สะสมทำครบ 100 ข้อ) -->
+                <div class="mt-3 bg-gradient-to-r from-purple-50 via-pink-50 to-amber-50 rounded-2xl p-3 border border-purple-100/80 text-left">
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                        <span class="font-bold text-purple-700 flex items-center gap-1">
+                            <span>🎯</span> ความคืบหน้าสะสม: <span id="seen-progress-text" class="text-pink-600">0 / 100 ข้อ</span>
+                        </span>
+                        <button onclick="confirmResetHistory()" class="text-[11px] text-slate-400 hover:text-rose-500 underline transition">
+                            รีเซ็ตประวัติ
+                        </button>
+                    </div>
+                    <div class="w-full h-2.5 bg-white rounded-full overflow-hidden p-0.5 shadow-inner">
+                        <div id="seen-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 via-teal-400 to-blue-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                    <p class="text-[10px] text-slate-500 mt-1">
+                        * ระบบจะสุ่มข้อสอบใหม่ที่ยังไม่เคยทำก่อนเสมอ จนกว่าจะครบคลัง 100 ข้อค่ะ
+                    </p>
+                </div>
+
+                <!-- Student Name Input -->
+                <div class="mt-3.5 text-left">
+                    <label for="student-name" class="block text-xs font-semibold text-slate-600 mb-1 ml-1">
+                        ✏️ ชื่อเล่นน้องคนเก่ง
+                    </label>
+                    <input type="text" id="student-name" placeholder="เช่น น้องใบเตย, คนเก่ง ป.6" maxlength="25"
+                        class="w-full px-4 py-2.5 rounded-2xl bg-slate-50/90 border-2 border-purple-100 focus:border-pink-400 focus:bg-white focus:outline-none text-sm font-medium text-slate-700 transition">
+                </div>
+
+                <!-- Category / Source Filter -->
+                <div class="mt-3.5 text-left">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-1">
+                        📚 เลือกชุดข้อสอบ
+                    </label>
+                    <div class="grid grid-cols-3 gap-1.5" id="source-selector">
+                        <button type="button" onclick="selectSource('all')" data-source="all" class="source-btn py-2 px-1 rounded-xl text-[11px] font-bold border-2 border-purple-400 bg-purple-50 text-purple-700 transition leading-tight">
+                            🎲 สุ่มผสมทั้งหมด<br><span class="text-[10px] font-normal opacity-80">(100 ข้อ)</span>
+                        </button>
+                        <button type="button" onclick="selectSource('real')" data-source="real" class="source-btn py-2 px-1 rounded-xl text-[11px] font-bold border-2 border-slate-200 bg-white text-slate-600 transition leading-tight">
+                            🏆 ข้อสอบจริง สทศ.<br><span class="text-[10px] font-normal opacity-80">(50 ข้อ)</span>
+                        </button>
+                        <button type="button" onclick="selectSource('practice')" data-source="practice" class="source-btn py-2 px-1 rounded-xl text-[11px] font-bold border-2 border-slate-200 bg-white text-slate-600 transition leading-tight">
+                            ✨ แนวข้อสอบ<br><span class="text-[10px] font-normal opacity-80">(50 ข้อ)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Strand Filter Dropdown -->
+                <div class="mt-3 text-left">
+                    <label for="strand-filter" class="block text-xs font-semibold text-slate-600 mb-1 ml-1">
+                        🧩 เลือกสาระการเรียนรู้
+                    </label>
+                    <select id="strand-filter" onchange="updateAvailableCountHint()" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50/90 border-2 border-purple-100 focus:border-pink-400 focus:bg-white focus:outline-none text-xs font-semibold text-slate-700 transition">
+                        <option value="all">🌈 ครบทั้ง 5 สาระ (เหมือนสอบจริง O-NET)</option>
+                        <option value="สาระที่ 1 การอ่าน">📖 สาระที่ 1 การอ่าน (20 ข้อ)</option>
+                        <option value="สาระที่ 2 การเขียน">✍️ สาระที่ 2 การเขียน (20 ข้อ)</option>
+                        <option value="สาระที่ 3 การฟัง การดู และการพูด">🎧 สาระที่ 3 การฟัง การดู และการพูด (20 ข้อ)</option>
+                        <option value="สาระที่ 4 หลักการใช้ภาษาไทย">🔤 สาระที่ 4 หลักการใช้ภาษาไทย (20 ข้อ)</option>
+                        <option value="สาระที่ 5 วรรณคดีและวรรณกรรม">📜 สาระที่ 5 วรรณคดีและวรรณกรรม (20 ข้อ)</option>
+                    </select>
+                </div>
+
+                <!-- Question Count Selector -->
+                <div class="mt-3.5 text-left">
+                    <div class="flex justify-between items-center mb-1.5 ml-1">
+                        <label class="text-xs font-semibold text-slate-600">
+                            🔢 จำนวนข้อสอบในรอบนี้
+                        </label>
+                        <span id="available-pool-hint" class="text-[10px] font-semibold text-emerald-600">พร้อมสุ่ม 100 ข้อ</span>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5" id="q-count-selector">
+                        <button type="button" onclick="selectQuestionCount(10)" data-count="10" class="q-count-btn py-2 rounded-xl text-xs font-bold border-2 border-slate-200 bg-white text-slate-600 transition leading-tight">
+                            10 ข้อ<br><span class="text-[9px] font-normal">วอร์มอัพ</span>
+                        </button>
+                        <button type="button" onclick="selectQuestionCount(20)" data-count="20" class="q-count-btn py-2 rounded-xl text-xs font-bold border-2 border-pink-400 bg-pink-50 text-pink-600 transition leading-tight">
+                            20 ข้อ<br><span class="text-[9px] font-normal">เท่าสอบจริง</span>
+                        </button>
+                        <button type="button" onclick="selectQuestionCount(30)" data-count="30" class="q-count-btn py-2 rounded-xl text-xs font-bold border-2 border-slate-200 bg-white text-slate-600 transition leading-tight">
+                            30 ข้อ<br><span class="text-[9px] font-normal">ฝึกเข้ม</span>
+                        </button>
+                        <button type="button" onclick="selectQuestionCount(50)" data-count="50" class="q-count-btn py-2 rounded-xl text-xs font-bold border-2 border-slate-200 bg-white text-slate-600 transition leading-tight">
+                            50 ข้อ<br><span class="text-[9px] font-normal">ครึ่งคลัง</span>
+                        </button>
+                        <button type="button" onclick="selectQuestionCount(100)" data-count="100" class="q-count-btn py-2 rounded-xl text-xs font-bold border-2 border-slate-200 bg-white text-slate-600 transition leading-tight">
+                            100 ข้อ<br><span class="text-[9px] font-normal">มาราธอน</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mode Selection Cards -->
+                <div class="mt-3.5 text-left">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-1">
+                        🎮 เลือกโหมดการทดสอบ
+                    </label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div onclick="selectMode('practice')" id="mode-card-practice"
+                            class="cursor-pointer rounded-2xl p-3 border-2 border-pink-400 bg-pink-50/70 transition relative">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">🌱</span>
+                                <div>
+                                    <h3 class="font-bold text-xs sm:text-sm text-slate-800">โหมดฝึกฝน</h3>
+                                    <p class="text-[10px] text-slate-500 leading-tight mt-0.5">รู้เฉลยละเอียดทันทีหลังตอบ</p>
+                                </div>
+                            </div>
+                            <span id="check-practice" class="absolute top-2 right-2 text-pink-500 text-xs font-bold">✔</span>
+                        </div>
+
+                        <div onclick="selectMode('exam')" id="mode-card-exam"
+                            class="cursor-pointer rounded-2xl p-3 border-2 border-slate-200 bg-white/80 hover:border-blue-300 transition relative">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">⏱️</span>
+                                <div>
+                                    <h3 class="font-bold text-xs sm:text-sm text-slate-800">จำลองสอบจริง</h3>
+                                    <p class="text-[10px] text-slate-500 leading-tight mt-0.5">จับเวลา ดูเฉลยตอนส่งข้อสอบ</p>
+                                </div>
+                            </div>
+                            <span id="check-exam" class="hidden absolute top-2 right-2 text-blue-500 text-xs font-bold">✔</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Start Button -->
+            <div class="mt-2.5 pb-2">
+                <button onclick="startQuiz()" class="w-full btn-3d bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-bold text-base sm:text-lg py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2">
+                    <span>🚀</span> เริ่มทำข้อสอบ (สุ่มโจทย์ไม่ซ้ำเดิม)
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 2. QUIZ GAMEPLAY SCREEN ==================== -->
+        <section id="screen-quiz" class="hidden flex-1 flex flex-col justify-between animate-pop">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <button onclick="confirmQuitQuiz()" class="w-9 h-9 rounded-full bg-white/90 border border-slate-200 flex items-center justify-center text-slate-500 hover:text-rose-500 shadow-sm active:scale-90 transition" title="ออกจากห้องสอบ">
+                        ✕
+                    </button>
+
+                    <div class="bg-white/90 px-4 py-1.5 rounded-full border border-purple-100 shadow-sm flex items-center gap-2">
+                        <span class="text-xs font-bold text-purple-600">ข้อที่ <span id="q-current">1</span>/<span id="q-total">20</span></span>
+                        <span id="practice-score-pill" class="text-[11px] bg-emerald-100 text-emerald-700 font-bold px-2 py-0.5 rounded-full">
+                            ถูก 0
+                        </span>
+                    </div>
+
+                    <div id="timer-badge" class="hidden bg-amber-100 border border-amber-300 text-amber-800 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 shadow-sm">
+                        <span>⏳</span> <span id="timer-text">30:00</span>
+                    </div>
+                    <div id="practice-badge" class="bg-pink-100 text-pink-600 px-3 py-1.5 rounded-full text-xs font-bold">
+                        🌱 ฝึกฝน
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2.5 bg-white/80 rounded-full overflow-hidden p-0.5 shadow-inner mb-4">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-pink-400 to-purple-500 rounded-full transition-all duration-300" style="width: 5%;"></div>
+                </div>
+
+                <!-- Question Card -->
+                <div class="glass-card rounded-3xl p-5 sm:p-6 mb-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span id="q-strand-badge" class="inline-flex items-center gap-1 text-[11px] font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-700">
+                            📖 สาระที่ 1 การอ่าน
+                        </span>
+                        <span id="q-source-badge" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                            🏆 ข้อสอบจริง สทศ.
+                        </span>
+                    </div>
+
+                    <!-- Optional Reading Passage Box -->
+                    <div id="q-passage-box" class="hidden mb-4 p-4 rounded-2xl bg-amber-50/95 border border-amber-200/80 text-slate-800 font-reading text-sm sm:text-base leading-relaxed whitespace-pre-line shadow-inner">
+                    </div>
+
+                    <!-- Question Stem -->
+                    <h2 id="q-text" class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed whitespace-pre-line">
+                        กำลังโหลดโจทย์...
+                    </h2>
+                </div>
+
+                <!-- Choices List -->
+                <div id="choices-container" class="space-y-2.5 mb-4">
+                </div>
+
+                <!-- Practice Mode Immediate Explanation Card -->
+                <div id="explanation-box" class="hidden rounded-3xl p-5 mb-4 border-2 transition-all animate-pop">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span id="exp-icon" class="text-2xl">🎉</span>
+                        <h3 id="exp-title" class="font-bold text-base">เก่งมาก! ตอบถูกต้องค่ะ</h3>
+                    </div>
+                    <div class="bg-white/85 rounded-2xl p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed font-reading border border-white">
+                        <span class="font-bold text-purple-600 block mb-1 font-sans">💡 เฉลยละเอียดและเทคนิคการคิด:</span>
+                        <p id="exp-content"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation Controls -->
+            <div class="pt-2 pb-2 flex gap-2.5">
+                <button id="btn-prev" onclick="prevQuestion()" class="hidden px-4 py-3.5 rounded-2xl bg-white border-2 border-slate-200 text-slate-600 font-bold text-sm shadow-sm active:scale-95 transition">
+                    ◀ ย้อนกลับ
+                </button>
+                <button id="btn-next" onclick="nextQuestion()" disabled
+                    class="flex-1 btn-3d bg-gradient-to-r from-purple-500 to-indigo-500 disabled:from-slate-300 disabled:to-slate-300 disabled:shadow-none disabled:cursor-not-allowed text-white font-bold text-base py-3.5 rounded-2xl shadow-md transition">
+                    ข้อถัดไป ▶
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 3. RESULTS & REVIEW SCREEN ==================== -->
+        <section id="screen-result" class="hidden flex-1 flex flex-col animate-pop pb-6">
+            <div class="glass-card rounded-3xl p-6 text-center relative overflow-hidden mb-4">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-pink-400 via-yellow-400 to-emerald-400"></div>
+                
+                <div id="result-stars" class="flex justify-center gap-1.5 text-3xl mb-2">
+                    <span>⭐</span><span>⭐</span><span>⭐</span>
+                </div>
+
+                <h2 class="text-lg font-bold text-slate-800">
+                    ยอดเยี่ยมเลย <span id="result-student-name" class="text-pink-500">คนเก่ง ป.6</span>!
+                </h2>
+                <p id="result-encouragement" class="text-xs sm:text-sm text-slate-500 mt-1">
+                    ความพยายามอยู่ที่ไหน ความสำเร็จอยู่ที่นั่น
+                </p>
+
+                <div class="my-4 inline-flex flex-col items-center justify-center w-32 h-32 rounded-full bg-gradient-to-br from-pink-50 to-purple-50 border-4 border-pink-400 shadow-inner">
+                    <span class="text-xs font-semibold text-slate-400">คะแนนที่ได้</span>
+                    <div class="text-3xl font-extrabold text-slate-800">
+                        <span id="result-score" class="text-pink-500">0</span><span class="text-lg text-slate-400">/<span id="result-total">20</span></span>
+                    </div>
+                    <span id="result-percent" class="text-xs font-bold text-purple-600 bg-purple-100 px-2.5 py-0.5 rounded-full mt-1">0%</span>
+                </div>
+
+                <!-- Cumulative Progress Pill on Result -->
+                <div class="mb-4 inline-block bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold px-3.5 py-1.5 rounded-full">
+                    🎯 สะสมทำข้อสอบไปแล้วทั้งหมด <span id="result-seen-count">0 / 100</span> ข้อ
+                </div>
+
+                <!-- Strand Breakdown Analysis -->
+                <div class="text-left bg-white/80 rounded-2xl p-4 border border-purple-100">
+                    <h3 class="text-xs font-bold text-slate-700 mb-2.5 flex items-center gap-1.5">
+                        <span>📊</span> วิเคราะห์คะแนนรายสาระการเรียนรู้
+                    </h3>
+                    <div id="strand-breakdown-list" class="space-y-2.5">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-2 gap-2.5 mb-5">
+                <button onclick="goHome()" class="py-3.5 px-4 rounded-2xl bg-white border-2 border-slate-200 text-slate-700 font-bold text-sm shadow-sm active:scale-95 transition">
+                    🏠 กลับหน้าหลัก
+                </button>
+                <button onclick="startQuiz()" class="btn-3d py-3.5 px-4 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 text-white font-bold text-sm shadow-md">
+                    🔄 สุ่มข้อสอบชุดใหม่
+                </button>
+            </div>
+
+            <!-- Detailed Answer Key Review Section -->
+            <div class="glass-card rounded-3xl p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 class="font-bold text-base text-slate-800 flex items-center gap-1.5">
+                        <span>📝</span> ทบทวนข้อสอบพร้อมเฉลย
+                    </h3>
+                    <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-semibold">
+                        <button onclick="filterReview('all')" id="filter-all" class="px-3 py-1 rounded-lg bg-white text-purple-600 shadow-sm transition">
+                            ทั้งหมด
+                        </button>
+                        <button onclick="filterReview('wrong')" id="filter-wrong" class="px-3 py-1 rounded-lg text-slate-500 transition">
+                            ข้อที่ผิด (<span id="wrong-count-label">0</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <div id="review-list" class="space-y-4">
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==================== MODAL: MANAGE / ADD QUESTIONS ==================== -->
+    <div id="modal-manage" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-6 max-h-[90vh] flex flex-col shadow-2xl animate-pop">
+            <div class="flex justify-between items-center pb-3 border-b border-slate-100">
+                <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2">
+                    <span>📚</span> คลังข้อสอบ O-NET ป.6 (<span id="modal-bank-total">100</span> ข้อ)
+                </h3>
+                <button onclick="closeManageModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200">✕</button>
+            </div>
+
+            <div class="flex gap-2 my-3 bg-slate-100 p-1 rounded-xl text-xs font-bold">
+                <button onclick="switchManageTab('form')" id="tab-btn-form" class="flex-1 py-2 rounded-lg bg-white text-pink-600 shadow-sm">
+                    ➕ เพิ่มข้อสอบทีละข้อ
+                </button>
+                <button onclick="switchManageTab('json')" id="tab-btn-json" class="flex-1 py-2 rounded-lg text-slate-500">
+                    📋 นำเข้า/ส่งออก (JSON)
+                </button>
+            </div>
+
+            <!-- Tab 1: Add Single Question Form -->
+            <div id="manage-tab-form" class="overflow-y-auto flex-1 pr-1 space-y-3 text-xs">
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="font-bold text-slate-600 block mb-1">ประเภทข้อสอบ</label>
+                        <select id="new-q-source" class="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 font-medium">
+                            <option value="real">🏆 ข้อสอบจริง สทศ.</option>
+                            <option value="practice">✨ แนวข้อสอบมาตรฐาน</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-600 block mb-1">ป้ายกำกับปี/แหล่งที่มา</label>
+                        <input type="text" id="new-q-label" placeholder="เช่น ข้อสอบจริง O-NET 67" class="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50">
+                    </div>
+                </div>
+                <div>
+                    <label class="font-bold text-slate-600 block mb-1">สาระการเรียนรู้</label>
+                    <select id="new-q-strand" class="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 font-medium">
+                        <option value="สาระที่ 1 การอ่าน">สาระที่ 1 การอ่าน</option>
+                        <option value="สาระที่ 2 การเขียน">สาระที่ 2 การเขียน</option>
+                        <option value="สาระที่ 3 การฟัง การดู และการพูด">สาระที่ 3 การฟัง การดู และการพูด</option>
+                        <option value="สาระที่ 4 หลักการใช้ภาษาไทย">สาระที่ 4 หลักการใช้ภาษาไทย</option>
+                        <option value="สาระที่ 5 วรรณคดีและวรรณกรรม">สาระที่ 5 วรรณคดีและวรรณกรรม</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="font-bold text-slate-600 block mb-1">บทอ่าน / ข้อความประกอบ (ถ้ามี)</label>
+                    <textarea id="new-q-passage" rows="2" placeholder="เว้นว่างได้หากเป็นคำถามสั้น..." class="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50"></textarea>
+                </div>
+                <div>
+                    <label class="font-bold text-slate-600 block mb-1">คำถาม *</label>
+                    <textarea id="new-q-text" rows="2" placeholder="พิมพ์โจทย์คำถามที่นี่..." class="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50"></textarea>
+                </div>
+                <div class="grid grid-cols-1 gap-2">
+                    <label class="font-bold text-slate-600 block">ตัวเลือก 4 ข้อ (เลือกวงกลมหน้าข้อที่ถูก) *</label>
+                    <div class="flex items-center gap-2">
+                        <input type="radio" name="new-q-correct" value="0" checked class="w-4 h-4 accent-pink-500">
+                        <input type="text" id="new-q-opt0" placeholder="ตัวเลือกที่ 1" class="flex-1 p-2 rounded-xl border border-slate-200">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="radio" name="new-q-correct" value="1" class="w-4 h-4 accent-pink-500">
+                        <input type="text" id="new-q-opt1" placeholder="ตัวเลือกที่ 2" class="flex-1 p-2 rounded-xl border border-slate-200">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="radio" name="new-q-correct" value="2" class="w-4 h-4 accent-pink-500">
+                        <input type="text" id="new-q-opt2" placeholder="ตัวเลือกที่ 3" class="flex-1 p-2 rounded-xl border border-slate-200">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="radio" name="new-q-correct" value="3" class="w-4 h-4 accent-pink-500">
+                        <input type="text" id="new-q-opt3" placeholder="ตัวเลือกที่ 4" class="flex-1 p-2 rounded-xl border border-slate-200">
+                    </div>
+                </div>
+                <div>
+                    <label class="font-bold text-slate-600 block mb-1">คำอธิบายเฉลยละเอียด *</label>
+                    <textarea id="new-q-exp" rows="2" placeholder="อธิบายเหตุผลว่าทำไมข้อนี้ถึงถูก..." class="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50"></textarea>
+                </div>
+                <button onclick="addCustomQuestion()" class="w-full py-3 rounded-xl bg-pink-500 text-white font-bold text-sm shadow hover:bg-pink-600 transition">
+                    💾 บันทึกข้อสอบลงคลัง
+                </button>
+            </div>
+
+            <!-- Tab 2: JSON Import/Export -->
+            <div id="manage-tab-json" class="hidden overflow-y-auto flex-1 pr-1 space-y-3 text-xs">
+                <p class="text-slate-500">
+                    คุณครูสามารถคัดลอกหรือวางชุดข้อสอบในรูปแบบ JSON เพื่อนำเข้าข้อสอบเพิ่มเติมได้ทันที:
+                </p>
+                <textarea id="json-input-area" rows="8" class="w-full p-3 rounded-xl border border-slate-200 bg-slate-50 font-mono text-[11px]" placeholder='[{"source":"real","sourceLabel":"ข้อสอบจริง สทศ.","strand":"สาระที่ 1 การอ่าน","passage":"","question":"...","options":["ก","ข","ค","ง"],"correctIndex":0,"explanation":"..."}]'></textarea>
+                <div class="flex gap-2">
+                    <button onclick="exportCurrentBank()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold hover:bg-slate-200">
+                        📤 ดูโค้ดข้อสอบทั้งหมด
+                    </button>
+                    <button onclick="importJsonQuestions()" class="flex-1 py-2.5 rounded-xl bg-purple-500 text-white font-bold hover:bg-purple-600">
+                        📥 นำเข้าข้อสอบ
+                    </button>
+                </div>
+                <div class="pt-2 border-t border-slate-100 flex justify-between items-center">
+                    <span class="text-slate-400">ต้องการคืนค่าคลัง 100 ข้อตั้งต้น?</span>
+                    <button onclick="resetDefaultBank()" class="text-rose-500 font-bold underline">รีเซ็ตคลังข้อสอบ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-xs rounded-3xl p-6 text-center shadow-xl animate-pop">
+            <div class="text-4xl mb-2">🤔</div>
+            <h3 id="confirm-title" class="font-bold text-base text-slate-800">ยืนยันการทำรายการ?</h3>
+            <p id="confirm-msg" class="text-xs text-slate-500 mt-1 mb-5">หากออกจากห้องสอบ คะแนนในรอบนี้จะไม่ถูกบันทึกนะคะ</p>
+            <div class="flex gap-2">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">ยกเลิก</button>
+                <button id="confirm-yes-btn" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white font-bold text-xs">ตกลง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC & 100-QUESTION BANK ==================== -->
+    <script>
+        // =========================================================================
+        // 1. คลังข้อสอบ O-NET ภาษาไทย ป.6 ครบ 100 ข้อ (ข้อสอบจริง สทศ. 50 ข้อ + แนวข้อสอบ 50 ข้อ)
+        //    แบ่งตาม Test Blueprint 5 สาระการเรียนรู้ สาระละ 20 ข้อ (จริง 10 ข้อ + แนวข้อสอบ 10 ข้อ)
+        // =========================================================================
+        const DEFAULT_QUESTIONS = [
+            // =====================================================================
+            // สาระที่ 1 การอ่าน (20 ข้อ: ข้อสอบจริง สทศ. 10 ข้อ + แนวข้อสอบ 10 ข้อ)
+            // =====================================================================
+            {
+                id: "r1_01", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 66",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "ฉลากยาพาราเซตามอล ชนิดน้ำเชื่อมสำหรับเด็ก\n• สรรพคุณ : บรรเทาอาการปวด ลดไข้\n• ขนาดและวิธีใช้ : รับประทานครั้งละ 1–2 ช้อนชา ทุก 4–6 ชั่วโมง เมื่อมีอาการ\n• คำเตือน : ห้ามใช้ยาเกินขนาดที่แนะนำ เพราะอาจเป็นพิษต่อตับ หากอาการไม่ดีขึ้นภายใน 3 วัน ควรปรึกษาแพทย์",
+                question: "เด็กชายต้นอายุ 11 ปี มีไข้สูง รับประทานยานี้ไปแล้วเมื่อเวลา 08.00 น. หากยังมีไข้อยู่ ควรรับประทานยาครั้งต่อไปในเวลาใดจึงจะปลอดภัยที่สุด",
+                options: [
+                    "เวลา 10.00 น. ครั้งละ 1 ช้อนชา",
+                    "เวลา 11.00 น. ครั้งละ 2 ช้อนชา",
+                    "เวลา 12.30 น. ครั้งละ 1 ช้อนชา",
+                    "เวลา 14.00 น. ครั้งละ 3 ช้อนชา"
+                ],
+                correctIndex: 2,
+                explanation: "ฉลากยาระบุให้รับประทานครั้งละ 1–2 ช้อนชา ทุก 4–6 ชั่วโมง เมื่อรับประทานเวลา 08.00 น. เวลาที่เหมาะสมคือตั้งแต่ 12.00 น. ถึง 14.00 น. ในปริมาณไม่เกิน 2 ช้อนชา ข้อ 3 (12.30 น. ครั้งละ 1 ช้อนชา) จึงถูกต้องและปลอดภัยที่สุดค่ะ"
+            },
+            {
+                id: "r1_02", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 65",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "1) จังหวัดเชียงใหม่มีพื้นที่ใหญ่เป็นอันดับ 2 ของประเทศไทย\n2) ดอยอินทนนท์เป็นยอดเขาที่สูงที่สุดในประเทศไทย\n3) อาหารพื้นเมืองภาคเหนือมีรสชาติอร่อยถูกปากนักท่องเที่ยวทุกคน\n4) งานประเพณียี่เป็งจัดขึ้นในวันเพ็ญเดือนสิบสองของทุกปี",
+                question: "ข้อความหมายเลขใดเป็น “ข้อคิดเห็น”",
+                options: ["หมายเลข 1", "หมายเลข 2", "หมายเลข 3", "หมายเลข 4"],
+                correctIndex: 2,
+                explanation: "ข้อคิดเห็น คือข้อความที่แสดงความรู้สึกหรือการประเมินค่า คำว่า 'อร่อยถูกปากนักท่องเที่ยวทุกคน' ในหมายเลข 3 เป็นความรู้สึกส่วนบุคคล ส่วนหมายเลข 1, 2, 4 เป็นข้อเท็จจริงที่ตรวจสอบได้ค่ะ"
+            },
+            {
+                id: "r1_03", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 67",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "“การคัดแยกขยะตั้งแต่ต้นทาง เช่น แยกขวดพลาสติก กระดาษ และเศษอาหารออกจากกัน ไม่เพียงช่วยลดปริมาณขยะที่จะต้องนำไปฝังกลบเท่านั้น แต่ยังสามารถนำขยะรีไซเคิลกลับมาสร้างรายได้และช่วยลดภาวะโลกร้อนได้อีกด้วย”",
+                question: "ใจความสำคัญของข้อความข้างต้นตรงกับข้อใด",
+                options: [
+                    "ขวดพลาสติกและกระดาษสามารถนำไปขายเพื่อสร้างรายได้",
+                    "การคัดแยกขยะตั้งแต่ต้นทางช่วยลดปริมาณขยะและเกิดประโยชน์หลายด้าน",
+                    "การฝังกลบขยะเป็นวิธีทำลายขยะที่ส่งผลให้เกิดภาวะโลกร้อน",
+                    "ทุกคนควรช่วยกันลดปริมาณเศษอาหารในครัวเรือนให้เหลือน้อยที่สุด"
+                ],
+                correctIndex: 1,
+                explanation: "ใจความสำคัญคือประเด็นหลักที่ครอบคลุมเนื้อหาทั้งหมด ข้อความนี้เน้นเรื่อง 'การคัดแยกขยะตั้งแต่ต้นทาง' ที่ช่วยทั้งลดปริมาณขยะ สร้างรายได้ และลดโลกร้อน ข้อ 2 จึงครอบคลุมที่สุดค่ะ"
+            },
+            {
+                id: "r1_04", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 64",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "ประกาศห้องสมุดโรงเรียนวัดดอนแก้ว\n“ขอความร่วมมือนักเรียนทุกท่านงดนำอาหารและเครื่องดื่มทุกชนิดเข้ามาในห้องสมุด และโปรดวางหนังสือที่ใช้แล้วบนรถเข็นที่จัดเตรียมไว้ เพื่อความสะอาดและเป็นระเบียบเรียบร้อย”",
+                question: "ข้อใดปฏิบัติตนสอดคล้องกับประกาศข้างต้น",
+                options: [
+                    "แก้วตานำขวดน้ำเปล่าเข้าไปดื่มในห้องสมุดขณะอ่านหนังสือ",
+                    "ต้นกล้านำหนังสือที่อ่านเสร็จแล้วไปเสียบคืนบนชั้นวางด้วยตนเอง",
+                    "ใบเตยดื่มนมกล่องให้หมดก่อนเดินเข้าไปอ่านนิทานในห้องสมุด",
+                    "ขุนเขานำขนมปังเข้าไปรับประทานเงียบๆ ที่มุมห้องสมุด"
+                ],
+                correctIndex: 2,
+                explanation: "ประกาศห้ามนำอาหารและเครื่องดื่มทุกชนิดเข้าห้องสมุด (รวมถึงน้ำเปล่า) และให้วางหนังสือบนรถเข็น ดังนั้นการที่ใบเตยดื่มนมให้หมดก่อนเข้าห้องสมุดจึงปฏิบัติได้ถูกต้องที่สุดค่ะ"
+            },
+            {
+                id: "r1_05", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 63",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "“ป่าชายเลนเปรียบเสมือนแหล่งอนุบาลสัตว์น้ำวัยอ่อน ทั้งกุ้ง หอย ปู ปลา อีกทั้งรากของต้นโกงกางที่สานกันแน่นยังช่วยชะลอความรุนแรงของคลื่นลมและป้องกันการกัดเซาะชายฝั่งได้เป็นอย่างดี”",
+                question: "จากข้อความข้างต้น ข้อใดไม่ได้กล่าวถึงประโยชน์ของป่าชายเลน",
+                options: [
+                    "เป็นที่อยู่อาศัยและเติบโตของสัตว์น้ำขนาดเล็ก",
+                    "ช่วยลดความรุนแรงของคลื่นที่ซัดเข้าหาฝั่ง",
+                    "ช่วยป้องกันไม่ให้ดินบริเวณชายฝั่งถูกน้ำกัดเซาะ",
+                    "เป็นแหล่งผลิตออกซิเจนขนาดใหญ่ที่สุดในโลก"
+                ],
+                correctIndex: 3,
+                explanation: "ในบทอ่านกล่าวถึงแหล่งอนุบาลสัตว์น้ำวัยอ่อน (ข้อ 1) ชะลอคลื่นลม (ข้อ 2) และป้องกันการกัดเซาะชายฝั่ง (ข้อ 3) แต่ไม่ได้กล่าวถึงการเป็นแหล่งผลิตออกซิเจนขนาดใหญ่ที่สุดในโลกค่ะ"
+            },
+            {
+                id: "r1_06", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 65",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "“คนเราไม่ควรดูแคลนงานเล็กน้อย เพราะความสำเร็จอันยิ่งใหญ่ล้วนเริ่มต้นจากการลงมือทำสิ่งเล็กๆ ด้วยความตั้งใจและสม่ำเสมอ เหมือนหยดน้ำทีละหยดที่รวมกันเป็นมหาสมุทร”",
+                question: "ข้อคิดที่ได้จากการอ่านข้อความนี้ตรงกับสำนวนใด",
+                options: [
+                    "น้ำขึ้นให้รีบตัก",
+                    "ทีละเล็กทีละน้อย (เก็บเล็กผสมน้อย)",
+                    "น้ำนิ่งไหลลึก",
+                    "เข็นครกขึ้นภูเขา"
+                ],
+                correctIndex: 1,
+                explanation: "การทำสิ่งเล็กๆ สะสมไปเรื่อยๆ จนเกิดผลสำเร็จยิ่งใหญ่ ตรงกับความหมายของสำนวน 'เก็บเล็กผสมน้อย' (ค่อยๆ เก็บสะสมทีละเล็กละน้อยจนมาก) ค่ะ"
+            },
+            {
+                id: "r1_07", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 62",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "แผนภูมิแสดงจำนวนหนังสือที่นักเรียนชั้น ป.6 ยืมอ่านในเดือนมกราคม\n• นิทานพื้นบ้าน : 45 เล่ม\n• สารคดีวิทยาศาสตร์ : 30 เล่ม\n• การ์ตูนความรู้ : 60 เล่ม\n• นวนิยายเยาวชน : 25 เล่ม",
+                question: "ข้อใดสรุปข้อมูลจากแผนภูมิข้างต้นได้ถูกต้อง",
+                options: [
+                    "นักเรียนยืมสารคดีวิทยาศาสตร์มากกว่านิทานพื้นบ้าน",
+                    "จำนวนการยืมการ์ตูนความรู้มีมากเป็นสองเท่าของสารคดีวิทยาศาสตร์",
+                    "นวนิยายเยาวชนได้รับความนิยมเป็นอันดับสองรองจากการ์ตูนความรู้",
+                    "รวมยอดการยืมหนังสือทั้งหมดในเดือนมกราคมมีจำนวน 150 เล่ม"
+                ],
+                correctIndex: 1,
+                explanation: "การ์ตูนความรู้ 60 เล่ม และสารคดีวิทยาศาสตร์ 30 เล่ม ซึ่ง 60 เป็นสองเท่าของ 30 พอดี ส่วนยอดรวมทั้งหมดคือ 45+30+60+25 = 160 เล่มค่ะ"
+            },
+            {
+                id: "r1_08", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 66",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "“ฝุ่นละอองขนาดเล็ก PM 2.5 สามารถเล็ดลอดผ่านขนจมูกเข้าสู่ถุงลมปอดและกระแสเลือดได้โดยตรง ทำให้เกิดการระคายเคืองตา แสบจมูก และเพิ่มความเสี่ยงต่อโรคระบบทางเดินหายใจในระยะยาว”",
+                question: "คำว่า “เล็ดลอด” ในข้อความนี้มีความหมายตรงกับข้อใด",
+                options: [
+                    "แทรกซึมผ่านช่องเล็กๆ เข้าไปได้",
+                    "ลอยฟุ้งกระจายอยู่ในอากาศ",
+                    "สะสมตัวรวมกันเป็นก้อนใหญ่",
+                    "พัดพาไปตามกระแสลมแรง"
+                ],
+                correctIndex: 0,
+                explanation: "ในบริบทนี้ ฝุ่น PM 2.5 มีขนาดเล็กมากจนสามารถแทรกซึมผ่านการกรองของขนจมูกเข้าไปสู่ปอดได้ คำว่า 'เล็ดลอด' จึงหมายถึง แทรกซึมหรือผ่านช่องเล็กๆ เข้าไปได้ค่ะ"
+            },
+            {
+                id: "r1_09", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 67",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "“แม้เส้นทางเดินขึ้นสู่ยอดภูเขาจะสูงชันและเต็มไปด้วยก้อนหินขรุขระ แต่เมื่อก้าวขึ้นไปถึงจุดสูงสุด ภาพทะเลหมอกสีขาวนวลยามเช้าที่โอบล้อมขุนเขาก็ทำให้ความเหน็ดเหนื่อยทั้งหมดมลายหายไปในพริบตา”",
+                question: "ผู้เขียนรู้สึกอย่างไรเมื่อเดินทางถึงยอดภูเขา",
+                options: [
+                    "ท้อแท้และเสียดายเวลาที่ต้องเดินขึ้นมา",
+                    "ประทับใจและหายเหนื่อยกับความงดงามของธรรมชาติ",
+                    "หวาดกลัวความสูงชันของหน้าผาและก้อนหิน",
+                    "สงสัยว่าทะเลหมอกเกิดขึ้นได้อย่างไร"
+                ],
+                correctIndex: 1,
+                explanation: "ข้อความระบุว่า 'ความเหน็ดเหนื่อยทั้งหมดมลายหายไปในพริบตา' เมื่อได้เห็นภาพทะเลหมอก แสดงถึงความประทับใจและคุ้มค่ากับความพยายามค่ะ"
+            },
+            {
+                id: "r1_10", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 68",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "ป้ายเตือนหน้าเขตก่อสร้าง : “อันตราย! เขตก่อสร้าง ห้ามบุคคลภายนอกเข้าก่อนได้รับอนุญาต และโปรดสวมหมวกนิรภัยตลอดเวลาที่ปฏิบัติงาน”",
+                question: "จุดประสงค์หลักของป้ายเตือนข้างต้นคือข้อใด",
+                options: [
+                    "เพื่อประชาสัมพันธ์รับสมัครคนงานก่อสร้างเพิ่ม",
+                    "เพื่อป้องกันอุบัติเหตุและรักษาความปลอดภัยในพื้นที่",
+                    "เพื่อแนะนำวิธีสวมหมวกนิรภัยที่ถูกต้อง",
+                    "เพื่อห้ามไม่ให้คนงานเข้าไปในเขตก่อสร้าง"
+                ],
+                correctIndex: 1,
+                explanation: "ป้ายเตือนหน้าเขตก่อสร้างมีจุดประสงค์เพื่อป้องกันอันตรายและรักษาความปลอดภัยแก่บุคคลภายนอกและผู้ปฏิบัติงานค่ะ"
+            },
+            {
+                id: "p1_11", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "“ข้าวกล้องคือข้าวที่สีเอาเปลือก (แกลบ) ออกเท่านั้น โดยยังคงมีจมูกข้าวและเยื่อหุ้มเมล็ดข้าวอยู่ครบถ้วน จึงอุดมไปด้วยวิตามินบี ใยอาหาร และแร่ธาตุที่มีประโยชน์ต่อร่างกายมากกว่าข้าวขาวที่ขัดสีจนหมด”",
+                question: "เหตุใดข้าวกล้องจึงมีคุณค่าทางอาหารสูงกว่าข้าวขาว",
+                options: [
+                    "เพราะข้าวกล้องผ่านการขัดสีหลายครั้งจนเมล็ดขาวสะอาด",
+                    "เพราะข้าวกล้องยังมีจมูกข้าวและเยื่อหุ้มเมล็ดข้าวอยู่",
+                    "เพราะข้าวกล้องปลูกในดินที่มีแร่ธาตุมากกว่าข้าวขาว",
+                    "เพราะข้าวกล้องไม่จำเป็นต้องสีเอาเปลือกแกลบออก"
+                ],
+                correctIndex: 1,
+                explanation: "บทอ่านระบุชัดเจนว่าข้าวกล้อง 'ยังคงมีจมูกข้าวและเยื่อหุ้มเมล็ดข้าวอยู่ครบถ้วน จึงอุดมไปด้วยวิตามินบี ใยอาหาร และแร่ธาตุ' ค่ะ"
+            },
+            {
+                id: "p1_12", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "“ผึ้งเป็นแมลงขนาดเล็กที่มีบทบาทสำคัญต่อระบบนิเวศอย่างมหาศาล เพราะขณะที่ผึ้งบินไปตอมดอกไม้เพื่อดูดน้ำหวาน ละอองเรณูจะติดไปกับขาและลำตัวของผึ้ง ช่วยให้พืชดอกสามารถผสมเกสรและออกผลผลิตได้”",
+                question: "ถ้าไม่มีผึ้งในธรรมชาติ จะเกิดผลกระทบตามข้อใดมากที่สุด",
+                options: [
+                    "ดอกไม้ทุกชนิดจะมีสีสันสดใสและกลิ่นหอมมากขึ้น",
+                    "การผสมเกสรของพืชลดลงและส่งผลให้ผลผลิตทางการเกษตรลดน้อยลง",
+                    "แมลงชนิดอื่นจะเปลี่ยนมากินน้ำหวานแทนผึ้งทั้งหมด",
+                    "ต้นไม้จะเจริญเติบโตได้รวดเร็วขึ้นโดยไม่ต้องอาศัยเกสร"
+                ],
+                correctIndex: 1,
+                explanation: "ผึ้งช่วยผสมเกสรให้พืชดอกออกผลผลิต หากขาดผึ้ง การผสมเกสรจะลดลงและทำให้ผลผลิตพืชผลลดน้อยลงค่ะ"
+            },
+            {
+                id: "p1_13", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "“การอ่านหนังสือเปรียบเสมือนการเปิดหน้าต่างบานใหญ่ให้เราได้มองเห็นโลกกว้าง แม้ตัวเราจะนั่งอยู่ในห้องเล็กๆ แต่ความคิดและจินตนาการของเราสามารถโบยบินไปได้ไกลแสนไกล”",
+                question: "ข้อความข้างต้นใช้วิธีการเปรียบเทียบในลักษณะใด",
+                options: [
+                    "เปรียบเทียบการอ่านหนังสือเหมือนการเปิดหน้าต่างสู่โลกกว้าง",
+                    "เปรียบเทียบห้องเล็กๆ เหมือนกับโลกใบใหญ่",
+                    "เปรียบเทียบหน้าต่างบ้านเหมือนกับจินตนาการของมนุษย์",
+                    "เปรียบเทียบหนังสือเหมือนกับนกที่กำลังโบยบิน"
+                ],
+                correctIndex: 0,
+                explanation: "ประโยคแรกกล่าวว่า 'การอ่านหนังสือเปรียบเสมือนการเปิดหน้าต่างบานใหญ่ให้เราได้มองเห็นโลกกว้าง' ซึ่งตรงกับข้อ 1 ค่ะ"
+            },
+            {
+                id: "p1_14", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "วิธีเก็บรักษาผักสดในตู้เย็น\n1. เด็ดใบที่เน่าเสียออกให้หมด\n2. ล้างน้ำให้สะอาดแล้วผึ่งให้สะเด็ดน้ำก่อนเก็บ\n3. บรรจุใส่ถุงซิปล็อกหรือกล่องที่มีฝาปิดมิดชิด\n4. นำไปแช่ในช่องแช่ผักที่มีอุณหภูมิประมาณ 4–7 องศาเซลเซียส",
+                question: "เหตุใดจึงควรผึ่งผักให้สะเด็ดน้ำก่อนนำไปแช่ตู้เย็น",
+                options: [
+                    "เพื่อให้ผักมีน้ำหนักเบาลงและประหยัดพื้นที่ตู้เย็น",
+                    "เพื่อป้องกันความชื้นส่วนเกินซึ่งทำให้ผักเน่าเสียง่าย",
+                    "เพื่อให้อุณหภูมิในช่องแช่ผักลดต่ำลงอย่างรวดเร็ว",
+                    "เพื่อให้ถุงซิปล็อกไม่ฉีกขาดขณะบรรจุผัก"
+                ],
+                correctIndex: 1,
+                explanation: "ความชื้นหรือหยดน้ำที่ขังอยู่ในถุงจะทำให้แบคทีเรียเติบโตและผักเน่าเสียง่าย การผึ่งให้สะเด็ดน้ำจึงช่วยยืดอายุผักสดค่ะ"
+            },
+            {
+                id: "p1_15", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "“1) ดวงอาทิตย์ขึ้นทางทิศตะวันออกและตกทางทิศตะวันตก 2) แสงแดดยามเช้ามีวิตามินดีช่วยบำรุงกระดูก 3) ช่วงเวลาที่ดีที่สุดในการรับแสงแดดคือเวลา 07.00 น. 4) ท้องฟ้ายามเช้าสวยงามกว่ายามเย็นเสมอ”",
+                question: "ข้อความหมายเลขใดเป็นข้อคิดเห็น",
+                options: ["หมายเลข 1", "หมายเลข 2", "หมายเลข 3", "หมายเลข 4"],
+                correctIndex: 3,
+                explanation: "คำว่า 'สวยงามกว่า...เสมอ' ในหมายเลข 4 เป็นความรู้สึกส่วนบุคคลที่แต่ละคนอาจคิดไม่เหมือนกัน จึงเป็นข้อคิดเห็นค่ะ"
+            },
+            {
+                id: "p1_16", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "“น้ำผึ้งแท้มีคุณสมบัติช่วยยับยั้งการเจริญเติบโตของแบคทีเรียและให้ความชุ่มชื้น คนโบราณจึงนิยมใช้น้ำผึ้งทาแผลไฟไหม้น้ำร้อนลวกเล็กน้อย หรือผสมน้ำอุ่นมะนาวดื่มเพื่อบรรเทาอาการเจ็บคอ”",
+                question: "ชื่อเรื่องใดเหมาะสมกับข้อความข้างต้นมากที่สุด",
+                options: [
+                    "วิธีเลี้ยงผึ้งในสวนหลังบ้าน",
+                    "สรรพคุณและประโยชน์ของน้ำผึ้งแท้",
+                    "การรักษาน้ำร้อนลวกในโรงพยาบาล",
+                    "สูตรเครื่องดื่มมะนาวเพื่อสุขภาพ"
+                ],
+                correctIndex: 1,
+                explanation: "เนื้อหาทั้งหมดกล่าวถึงคุณสมบัติทางยาและประโยชน์ของน้ำผึ้งแท้ ทั้งการทาแผลและบรรเทาอาการเจ็บคอ ชื่อเรื่องข้อ 2 จึงเหมาะสมที่สุดค่ะ"
+            },
+            {
+                id: "p1_17", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "“เมื่อเกิดแผ่นดินไหวขณะอยู่ในอาคารเรียน นักเรียนควรตั้งสติ หมอบลงใต้โต๊ะที่แข็งแรง ใช้มือกำบังศีรษะและต้นคอ ห้ามใช้ลิฟต์โดยเด็ดขาด และรอจนกว่าแรงสั่นสะเทือนจะหยุดลงจึงค่อยอพยพออกสู่ที่โล่งแจ้ง”",
+                question: "การกระทำในข้อใดปลอดภัยที่สุดเมื่อเกิดแผ่นดินไหว",
+                options: [
+                    "รีบวิ่งกรูกันลงบันไดทันทีขณะที่อาคารกำลังสั่นไหว",
+                    "กดลิฟต์เพื่อลงจากชั้นบนให้เร็วที่สุด",
+                    "หลบใต้โต๊ะเรียนที่แข็งแรงและป้องกันศีรษะจนกว่าจะหยุดสั่น",
+                    "ยืนชิดหน้าต่างกระจกเพื่อมองดูสถานการณ์ภายนอก"
+                ],
+                correctIndex: 2,
+                explanation: "ตามคำแนะนำในบทอ่าน เมื่อเกิดแผ่นดินไหวให้หมอบลงใต้โต๊ะที่แข็งแรง ใช้มือกำบังศีรษะและต้นคอ และรอจนหยุดสั่นจึงอพยพค่ะ"
+            },
+            {
+                id: "p1_18", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "“คำพูดเปรียบเสมือนลูกธนูที่ถูกยิงออกจากคันศรไปแล้ว ย่อมไม่อาจเรียกกลับคืนมาได้ ก่อนจะเอ่ยวาจาใดออกไปจึงควรไตร่ตรองให้รอบคอบเสมอ”",
+                question: "ผู้เขียนต้องการเน้นย้ำเรื่องใดมากที่สุด",
+                options: [
+                    "การฝึกยิงธนูต้องอาศัยความแม่นยำและสมาธิ",
+                    "การใช้สติไตร่ตรองก่อนพูดเพื่อไม่ให้เกิดผลเสียภายหลัง",
+                    "การพูดจาไพเราะจะทำให้มีเพื่อนรักใคร่มากมาย",
+                    "ลูกธนูที่ยิงไปแล้วสามารถตามเก็บกลับมาใช้ใหม่ได้"
+                ],
+                correctIndex: 1,
+                explanation: "การเปรียบคำพูดเหมือนลูกธนูที่ยิงไปแล้วเรียกคืนไม่ได้ สื่อให้เห็นว่าเราต้องคิดไตร่ตรองให้ดีก่อนพูดเสมอค่ะ"
+            },
+            {
+                id: "p1_19", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "“หิ่งห้อยเป็นแมลงปีกแข็งที่สามารถเปล่งแสงสีเขียวอมเหลืองบริเวณส่วนท้องได้ในเวลากลางคืน แสงนี้เกิดจากปฏิกิริยาทางเคมีในร่างกาย เพื่อใช้สื่อสารและดึงดูดคู่ผสมพันธุ์ ปัจจุบันหิ่งห้อยลดจำนวนลงเพราะแหล่งน้ำเสื่อมโทรม”",
+                question: "ข้อใดกล่าวถูกต้องตามเนื้อเรื่อง",
+                options: [
+                    "หิ่งห้อยเปล่งแสงได้เฉพาะในเวลากลางวันเท่านั้น",
+                    "แสงของหิ่งห้อยเกิดจากปฏิกิริยาทางเคมีบริเวณส่วนหัว",
+                    "หิ่งห้อยใช้แสงในการสื่อสารและหาคู่ผสมพันธุ์",
+                    "สภาพแวดล้อมทางน้ำไม่มีผลต่อจำนวนของหิ่งห้อย"
+                ],
+                correctIndex: 2,
+                explanation: "ข้อ 1 ผิด (เวลากลางคืน), ข้อ 2 ผิด (บริเวณส่วนท้อง), ข้อ 4 ผิด (แหล่งน้ำเสื่อมโทรมทำให้หิ่งห้อยลดลง) ข้อ 3 ถูกต้องตามบทอ่านค่ะ"
+            },
+            {
+                id: "p1_20", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 1 การอ่าน",
+                passage: "“เทคโนโลยีปัญญาประดิษฐ์ (AI) ช่วยอำนวยความสะดวกในการค้นหาข้อมูลและแปลภาษาได้อย่างรวดเร็ว แต่หากนักเรียนใช้ AI ทำการบ้านแทนทั้งหมดโดยไม่คิดวิเคราะห์ด้วยตนเอง ก็จะทำให้ขาดทักษะการเรียนรู้ที่แท้จริง”",
+                question: "แนวคิดสำคัญของข้อความนี้คือข้อใด",
+                options: [
+                    "นักเรียนควรเลิกใช้เทคโนโลยีในการเรียนหนังสือ",
+                    "ควรใช้เทคโนโลยีอย่างรู้เท่าทันและไม่ละเลยการฝึกคิดด้วยตนเอง",
+                    "โปรแกรมแปลภาษาทำงานได้ดีกว่ามนุษย์ในทุกด้าน",
+                    "การทำการบ้านเป็นภาระที่ต้องใช้เทคโนโลยีเข้ามาช่วยเสมอ"
+                ],
+                correctIndex: 1,
+                explanation: "ผู้เขียนชี้ให้เห็นทั้งประโยชน์ของ AI และข้อควรระวังในการพึ่งพามากเกินไป สรุปได้ว่าควรใช้เทคโนโลยีอย่างเหมาะสมควบคู่กับการฝึกคิดวิเคราะห์ด้วยตนเองค่ะ"
+            },
+
+            // =====================================================================
+            // สาระที่ 2 การเขียน (20 ข้อ: ข้อสอบจริง สทศ. 10 ข้อ + แนวข้อสอบ 10 ข้อ)
+            // =====================================================================
+            {
+                id: "r2_01", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 66",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "",
+                question: "ในการเขียนจดหมายลาป่วยถึงคุณครูประจำชั้น คำขึ้นต้นและคำลงท้ายข้อใดถูกต้องตามหลักการเขียนจดหมายกิจธุระ",
+                options: [
+                    "เรียน คุณครูประจำชั้นที่เคารพ / ด้วยความเคารพอย่างสูง",
+                    "กราบเรียน คุณครูที่เคารพ / ขอแสดงความนับถือ",
+                    "สวัสดี คุณครูประจำชั้น / ด้วยรักและเคารพ",
+                    "ถึง คุณครูที่นับถือ / จากลูกศิษย์ของคุณครู"
+                ],
+                correctIndex: 0,
+                explanation: "การเขียนจดหมายถึงครู ใช้คำขึ้นต้นว่า 'เรียน คุณครูประจำชั้น...ที่เคารพ' และคำลงท้ายว่า 'ด้วยความเคารพอย่างสูง' ส่วน 'ขอแสดงความนับถือ' ใช้กับบุคคลทั่วไปที่ไม่ใช่ครูหรือพระสงฆ์ค่ะ"
+            },
+            {
+                id: "r2_02", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 65",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "“เมื่อวานนี้คุณแม่ซื้อผลไม้ไทยหลายชนิด เช่น มะม่วง ส้มโอ เงาะ ฯลฯ”",
+                question: "เครื่องหมายวรรคตอน “ฯลฯ” ในประโยคข้างต้นอ่านออกเสียงอย่างไรจึงจะถูกต้อง",
+                options: ["ไป-ยาน-ใหญ่", "ละ", "ไป-ยาน-น้อย", "และ-อื่น-อื่น"],
+                correctIndex: 1,
+                explanation: "เครื่องหมาย 'ฯลฯ' มีชื่อเรียกว่า 'ไปยาลใหญ่' แต่เวลาอ่านออกเสียงในประโยค ตามหลักเกณฑ์ราชบัณฑิตยสภาให้อ่านว่า 'ละ' ค่ะ"
+            },
+            {
+                id: "r2_03", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 64",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "",
+                question: "ข้อใดสะกดคำได้ถูกต้องทุกคำ",
+                options: [
+                    "อนุญาต กะเพรา สังเกต",
+                    "อนุญาติ กระเพรา สังเกตุ",
+                    "อนุญาต กระเพรา สังเกต",
+                    "อนุญาติ กะเพรา สังเกตุ"
+                ],
+                correctIndex: 0,
+                explanation: "คำที่มักออกสอบ O-NET บ่อยมาก! 'อนุญาต' (ไม่มีสระอิ), 'กะเพรา' (ไม่มี ร เรือ), และ 'สังเกต' (ไม่มีสระอุ) ข้อ 1 ถูกต้องทุกคำค่ะ"
+            },
+            {
+                id: "r2_04", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 67",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "“โรงเรียนจัดกิจกรรมวันอนุรักษ์สิ่งแวดล้อม เพื่อให้เด็กๆ รู้จักช่วยกันดูแลโลกใบนี้ให้สะอาดน่าอยู่สุดๆ ไปเลย”",
+                question: "หากต้องการปรับแก้ประโยคข้างต้นให้เป็นภาษาระดับทางการ ควรแก้ไขคำในข้อใด",
+                options: [
+                    "เปลี่ยน 'โรงเรียน' เป็น 'สถานศึกษา'",
+                    "เปลี่ยน 'สุดๆ ไปเลย' เป็น 'อย่างยั่งยืน'",
+                    "เปลี่ยน 'กิจกรรม' เป็น 'โครงการ'",
+                    "เปลี่ยน 'เด็กๆ' เป็น 'เยาวชน'"
+                ],
+                correctIndex: 1,
+                explanation: "คำว่า 'สุดๆ ไปเลย' เป็นภาษาพูด (ภาษาปาก) ไม่เหมาะสมกับงานเขียนที่เป็นทางการ ควรเปลี่ยนเป็นคำสุภาพ เช่น 'อย่างยั่งยืน' หรือ 'ตลอดไป' ค่ะ"
+            },
+            {
+                id: "r2_05", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 63",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "",
+                question: "ในการเขียนย่อความจากนิทาน เรื่อง “ราชสีห์กับหนู” ข้อใดเป็นหลักการเขียนย่อความที่ถูกต้อง",
+                options: [
+                    "คัดลอกบทสนทนาของตัวละครมาใส่ไว้ให้ครบถ้วน",
+                    "ใช้สรรพนามบุรุษที่ 3 และเปลี่ยนคำราชาศัพท์เป็นคำสามัญ",
+                    "เขียนสรุปใจความสำคัญด้วยสำนวนภาษาของผู้ย่อเอง",
+                    "ใส่ความคิดเห็นส่วนตัวของผู้ย่อเพิ่มเติมในตอนท้าย"
+                ],
+                correctIndex: 2,
+                explanation: "หลักการเขียนย่อความที่ดี ต้องจับใจความสำคัญแล้วนำมาเรียบเรียงใหม่ด้วยสำนวนภาษาของผู้ย่อเอง ใช้สรรพนามบุรุษที่ 3 แต่ยังคงคำราชาศัพท์ไว้ตามเดิม และไม่ใส่ความคิดเห็นส่วนตัวค่ะ"
+            },
+            {
+                id: "r2_06", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 62",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "",
+                question: "ข้อใดเป็นการเขียนคำขวัญรณรงค์เรื่องการประหยัดพลังงานที่คล้องจองและได้ใจความชัดเจนที่สุด",
+                options: [
+                    "ปิดไฟทุกครั้งเมื่อเลิกใช้งาน เพื่อช่วยชาติประหยัดพลังงานไฟฟ้า",
+                    "ปิดไฟเมื่อไม่ใช้ ร่วมใจประหยัดพลังงาน",
+                    "ทุกคนในบ้านควรช่วยกันถอดปลั๊กเครื่องใช้ไฟฟ้าหลังเลิกใช้",
+                    "พลังงานไฟฟ้ามีคุณค่า เราทุกคนต้องช่วยกันประหยัด"
+                ],
+                correctIndex: 1,
+                explanation: "ลักษณะเด่นของคำขวัญคือ สั้น กระชับ มีสัมผัสคล้องจอง ('ใช้' คล้องจองกับ 'ใจ') และปลุกใจให้ปฏิบัติตาม ข้อ 2 จึงเป็นคำขวัญที่ดีที่สุดค่ะ"
+            },
+            {
+                id: "r2_07", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 66",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "1) เราควรเคี้ยวอาหารให้ละเอียดก่อนกลืนทุกครั้ง\n2) เพื่อช่วยให้กระเพาะอาหารทำงานไม่หนักจนเกินไป\n3) ระบบย่อยอาหารจึงเป็นระบบที่สำคัญต่อร่างกายมาก\n4) และช่วยให้ร่างกายดูดซึมสารอาหารไปใช้ได้อย่างเต็มที่",
+                question: "ควรเรียงลำดับประโยคข้างต้นอย่างไรจึงจะเป็นย่อหน้าที่สมบูรณ์และต่อเนื่องกัน",
+                options: [
+                    "3 - 1 - 2 - 4",
+                    "1 - 3 - 2 - 4",
+                    "3 - 2 - 1 - 4",
+                    "1 - 2 - 4 - 3"
+                ],
+                correctIndex: 0,
+                explanation: "ประโยค 3 เป็นประโยคเปิดประเด็น (ใจความหลัก) ตามด้วยคำแนะนำในประโยค 1 และขยายเหตุผลต่อเนื่องในประโยค 2 และ 4 ลำดับ 3 - 1 - 2 - 4 จึงสละสลวยที่สุดค่ะ"
+            },
+            {
+                id: "r2_08", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 65",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "",
+                question: "การเขียนแผนภาพโครงเรื่องก่อนลงมือเขียนนิทาน มีประโยชน์ในด้านใดมากที่สุด",
+                options: [
+                    "ช่วยให้สามารถวาดภาพประกอบนิทานได้สวยงามยิ่งขึ้น",
+                    "ช่วยให้วางลำดับเหตุการณ์ ตัวละคร และข้อคิดได้เป็นระบบไม่สับสน",
+                    "ช่วยให้ใช้คำราชาศัพท์และคำควบกล้ำได้ถูกต้องทุกคำ",
+                    "ช่วยให้เขียนนิทานได้ความยาวหลายหน้ากระดาษ"
+                ],
+                correctIndex: 1,
+                explanation: "แผนภาพโครงเรื่อง (ตัวละคร ฉาก ปัญหา เหตุการณ์ การแก้ปัญหา ข้อคิด) ช่วยจัดระเบียบความคิดและวางโครงสร้างเรื่องให้ต่อเนื่องไม่หลงประเด็นค่ะ"
+            },
+            {
+                id: "r2_09", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 67",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "",
+                question: "ข้อใดเขียนคำที่มาจากภาษาต่างประเทศได้ถูกต้องทุกคำ",
+                options: [
+                    "คลินิก กะทัดรัด ก๊วยเตี๋ยว",
+                    "คลีนิค กะทัดรัด ก๋วยเตี๋ยว",
+                    "คลินิก กะทัดรัด ก๋วยเตี๋ยว",
+                    "คลินิก กระทัดรัด ก๋วยเตี๋ยว"
+                ],
+                correctIndex: 2,
+                explanation: "คำที่ถูกต้องตามพจนานุกรม คือ 'คลินิก' (สระอิ ทั้งสองพยางค์), 'กะทัดรัด' (ไม่มี ร เรือ) และ 'ก๋วยเตี๋ยว' (ไม้จัตวาทั้งสองพยางค์) ค่ะ"
+            },
+            {
+                id: "r2_10", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 68",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "“คุณยายของฉันท่านเป็นคนใจดี ท่านชอบทำขนมไทยให้หลานๆ รับประทาน”",
+                question: "หากต้องการเขียนบรรยายให้กระชับและสละสลวย ควรตัดคำฟุ่มเฟือยคำใดออก",
+                options: ["คำว่า 'ของฉัน'", "คำว่า 'ท่าน'", "คำว่า 'ขนมไทย'", "คำว่า 'หลานๆ'"],
+                correctIndex: 1,
+                explanation: "การใส่สรรพนาม 'ท่าน' ซ้ำหลังประธาน 'คุณยายของฉัน' ทำให้ประโยคเยิ่นเย้อ (คุณยายของฉันเป็นคนใจดี ชอบทำขนมไทย...) ควรตัดคำว่า 'ท่าน' ออกค่ะ"
+            },
+            {
+                id: "p2_11", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "",
+                question: "ในการเขียนเรียงความ ส่วนประกอบใดทำหน้าที่ดึงดูดความสนใจของผู้อ่านและปูพื้นฐานเข้าสู่เนื้อหา",
+                options: ["คำนำ", "เนื้อเรื่อง", "สรุป", "บรรณานุกรม"],
+                correctIndex: 0,
+                explanation: "โครงสร้างเรียงความประกอบด้วย 3 ส่วน คือ คำนำ (เปิดเรื่องให้น่าสนใจ), เนื้อเรื่อง (ขยายความอย่างละเอียด) และสรุป (ปิดท้ายอย่างประทับใจ) ค่ะ"
+            },
+            {
+                id: "p2_12", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "",
+                question: "ข้อใดเขียนคำศัพท์ได้ถูกต้องตามพจนานุกรมฉบับราชบัณฑิตยสถาน",
+                options: [
+                    "ผัดไทย บิณฑบาต รสชาติ",
+                    "ผัดไท บิณฑบาตร รสชาด",
+                    "ผัดไทย บิณฑบาตร รสชาติ",
+                    "ผัดไท บิณฑบาต รสชาติ"
+                ],
+                correctIndex: 0,
+                explanation: "'ผัดไทย' (มี ย ยักษ์), 'บิณฑบาต' (ไม่มี ร เรือ การันต์ เพราะเป็นกริยา/นามการรับอาหารของพระ) และ 'รสชาติ' (มีสระอิ) ข้อ 1 ถูกต้องทุกคำค่ะ"
+            },
+            {
+                id: "p2_13", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "“ด.ช. ภูมิใจ เขียนจดหมายถึงคุณปู่ที่อยู่ต่างจังหวัดเพื่อถามไถ่สารทุกข์สุกดิบ”",
+                question: "ด.ช. ภูมิใจ ควรใช้คำขึ้นต้นและคำลงท้ายในจดหมายฉบับนี้อย่างไร",
+                options: [
+                    "กราบเท้าคุณปู่ที่เคารพอย่างสูง / ด้วยความเคารพรักอย่างสูง",
+                    "เรียน คุณปู่ที่นับถือ / ขอแสดงความนับถือ",
+                    "สวัสดีครับคุณปู่ / รักและคิดถึงเสมอ",
+                    "นมัสการคุณปู่ที่เคารพ / ขอนมัสการด้วยความเคารพ"
+                ],
+                correctIndex: 0,
+                explanation: "จดหมายส่วนตัวถึงญาติผู้ใหญ่ (ปู่ ย่า ตา ยาย พ่อ แม่) ใช้คำขึ้นต้นว่า 'กราบเท้า...ที่เคารพอย่างสูง' และลงท้ายว่า 'ด้วยความเคารพรักอย่างสูง' ค่ะ"
+            },
+            {
+                id: "p2_14", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "",
+                question: "ข้อใดเป็นการเขียนบรรยายภาพ (พรรณนาโวหาร) ที่ทำให้ผู้อ่านเห็นภาพชัดเจนและเกิดอารมณ์คล้อยตามมากที่สุด",
+                options: [
+                    "ทุ่งนาในฤดูเก็บเกี่ยวมีต้นข้าวสีเหลืองทองเต็มพื้นที่",
+                    "รวงข้าวสีเหลืองทองอร่ามโน้มกิ่งไสวตามสายลมเย็นยามเช้า ส่งกลิ่นหอมกรุ่นไปทั่วท้องทุ่ง",
+                    "ชาวนากำลังช่วยกันเกี่ยวข้าวในทุ่งนาตั้งแต่เช้าจรดเย็น",
+                    "ข้าวเป็นอาหารหลักที่สำคัญของคนไทยมาตั้งแต่สมัยโบราณ"
+                ],
+                correctIndex: 1,
+                explanation: "พรรณนาโวหารเน้นการใช้ถ้อยคำที่ไพเราะ เห็นภาพ แสง สี กลิ่น และความรู้สึก ('สีเหลืองทองอร่าม โน้มกิ่งไสว ส่งกลิ่นหอมกรุ่น') ข้อ 2 จึงโดดเด่นที่สุดค่ะ"
+            },
+            {
+                id: "p2_15", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "“1. กรอกชื่อ-นามสกุลให้ชัดเจน  2. ระบุชั้นเรียนและเลขประจำตัว  3. แนบใบรับรองแพทย์ (ถ้ามี)  4. ลงลายมือชื่อผู้ปกครอง”",
+                question: "ข้อความข้างต้นเป็นคำแนะนำสำหรับการเขียนเอกสารประเภทใด",
+                options: [
+                    "ใบสมัครเข้าชมรมดนตรีไทย",
+                    "แบบฟอร์มใบลาป่วยของนักเรียน",
+                    "บัตรอวยพรวันขึ้นปีใหม่",
+                    "ใบเสร็จรับเงินค่าบำรุงการศึกษา"
+                ],
+                correctIndex: 1,
+                explanation: "การมี 'แนบใบรับรองแพทย์' และ 'ลงลายมือชื่อผู้ปกครอง' เป็นองค์ประกอบเฉพาะของแบบฟอร์มใบลาป่วยของนักเรียนค่ะ"
+            },
+            {
+                id: "p2_16", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "",
+                question: "ประโยคในข้อใดเขียนเว้นวรรคตอนได้ถูกต้องและไม่ทำให้ความหมายคลาดเคลื่อน",
+                options: [
+                    "ยานี้ดี สรรพคุณแก้ปวดท้อง กินแล้วหายเลย",
+                    "ห้ามทิ้งขยะ บริเวณนี้ปรับ 2,000 บาท",
+                    "คุณครูสั่งให้นักเรียน อ่านหนังสือหน้า 10 ถึง 15",
+                    "ร้านนี้ขายข้าวแกงราคาถูก ประหยัดเงินในกระเป๋า"
+                ],
+                correctIndex: 3,
+                explanation: "ข้อ 1 ควรเว้น 'ยานี้ดีสรรพคุณ แก้ปวดท้อง...', ข้อ 2 ควรเว้น 'ห้ามทิ้งขยะบริเวณนี้ ปรับ 2,000 บาท', ข้อ 3 ไม่ควรเว้นระหว่างกริยากับกรรม ข้อ 4 เว้นวรรคแบ่งใจความได้ถูกต้องที่สุดค่ะ"
+            },
+            {
+                id: "p2_17", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "",
+                question: "หากต้องการเขียนเรียงความเรื่อง “คุณค่าของภาษาไทย” ข้อใดเหมาะสมที่จะนำไปเขียนในส่วน “สรุป” มากที่สุด",
+                options: [
+                    "ภาษาไทยมีพยัญชนะ 44 รูป และสระ 21 รูป",
+                    "พ่อขุนรามคำแหงมหาราชทรงประดิษฐ์อักษรไทยเมื่อ พ.ศ. 1826",
+                    "ดังนั้น เยาวชนไทยทุกคนจึงควรภาคภูมิใจและร่วมกันใช้ภาษาไทยให้ถูกต้องสืบไป",
+                    "ปัจจุบันมีการใช้คำทับศัพท์ภาษาต่างประเทศปะปนในชีวิตประจำวันมากขึ้น"
+                ],
+                correctIndex: 2,
+                explanation: "ส่วนสรุปของเรียงความมักขึ้นต้นด้วยคำเชื่อมสรุป ('ดังนั้น', 'กล่าวโดยสรุป') และฝากข้อคิดหรือเชิญชวนให้ผู้อ่านปฏิบัติตาม ข้อ 3 จึงเหมาะสมที่สุดค่ะ"
+            },
+            {
+                id: "p2_18", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "“พระบาทสมเด็จพระเจ้าอยู่หัวพระราชทานปริญญาบัตรแก่ผู้สำเร็จการศึกษา”",
+                question: "หากนำประโยคข้างต้นไปเขียนในงาน “ย่อความ” ควรใช้ถ้อยคำอย่างไรจึงจะถูกต้องตามหลักการย่อความ",
+                options: [
+                    "พระบาทสมเด็จพระเจ้าอยู่หัวให้ปริญญาบัตรแก่ผู้สำเร็จการศึกษา",
+                    "พระบาทสมเด็จพระเจ้าอยู่หัวพระราชทานปริญญาบัตรแก่ผู้สำเร็จการศึกษา",
+                    "ในหลวงทรงมอบปริญญาบัตรแก่บัณฑิตที่เรียนจบแล้ว",
+                    "พระองค์ท่านได้ทำการแจกปริญญาบัตรแก่นักศึกษา"
+                ],
+                correctIndex: 1,
+                explanation: "หลักการเขียนย่อความ ข้อสำคัญคือ 'ห้ามเปลี่ยนคำราชาศัพท์เป็นคำสามัญ' ต้องคงคำราชาศัพท์ ('พระราชทาน') ไว้ตามเดิมค่ะ"
+            },
+            {
+                id: "p2_19", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "",
+                question: "ข้อใดใช้เครื่องหมายอัญประกาศ (“...”) ได้ถูกต้องตามหลักการเขียน",
+                options: [
+                    "คุณครูกล่าวว่า “ความซื่อสัตย์เป็นสมบัติของคนดี”",
+                    "ฉันชอบรับประทาน “ข้าวผัดกุ้ง” และ “ต้มยำกุ้ง”",
+                    "วันพรุ่งนี้โรงเรียนจะหยุดเรียน “เนื่องในวันวิสาขบูชา”",
+                    "นักเรียนชั้น ป.6 ทุกคน “ตั้งใจอ่านหนังสือสอบ”"
+                ],
+                correctIndex: 0,
+                explanation: "เครื่องหมายอัญประกาศ (“...”) ใช้คร่อมข้อความที่เป็นคำพูดโดยตรง หรือข้อความที่คัดลอกมาจากที่อื่น ข้อ 1 ใช้ครอบคำพูดของคุณครูได้ถูกต้องค่ะ"
+            },
+            {
+                id: "p2_20", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 2 การเขียน",
+                passage: "",
+                question: "ข้อใดเขียนสะกดคำได้ถูกต้องทุกคำ",
+                options: [
+                    "วันพุธ พฤหัสบดี ศุกร์",
+                    "วันพุธ พฤหัสดี ศุกร์",
+                    "วันพุธ พฤหัสบดี สุก",
+                    "วันพุฒ พฤหัสบดี ศุกร์"
+                ],
+                correctIndex: 0,
+                explanation: "วันพุธ (ธ ธง), วันพฤหัสบดี (สะกด พ-ฤ-หั-ส-บ-ดี) และวันศุกร์ (ศ ศาลา ร เรือ การันต์) ข้อ 1 สะกดถูกต้องทุกคำค่ะ"
+            },
+
+            // =====================================================================
+            // สาระที่ 3 การฟัง การดู และการพูด (20 ข้อ: จริง 10 ข้อ + แนวข้อสอบ 10 ข้อ)
+            // =====================================================================
+            {
+                id: "r3_01", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 66",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "สถานการณ์ : ขณะที่วิทยากรกำลังบรรยายให้ความรู้เรื่องการป้องกันอัคคีภัยในหอประชุม นักเรียนบางกลุ่มส่งเสียงหัวเราะและพูดคุยเสียงดัง",
+                question: "การกระทำของนักเรียนกลุ่มดังกล่าวขาดมารยาทในการฟังข้อใดมากที่สุด",
+                options: [
+                    "ไม่จดบันทึกสาระสำคัญระหว่างฟัง",
+                    "ไม่สำรวมกิริยาและรบกวนสมาธิของผู้อื่น",
+                    "ไม่ซักถามข้อสงสัยหลังจบการบรรยาย",
+                    "ไม่ปรบมือให้เกียรติวิทยากรตอนเริ่มต้น"
+                ],
+                correctIndex: 1,
+                explanation: "มารยาทพื้นฐานสำคัญที่สุดในการฟังในที่ประชุมคือ การสำรวมกิริยามารยาท ตั้งใจฟัง ไม่ส่งเสียงพูดคุยรบกวนผู้พูดและผู้ฟังคนอื่นค่ะ"
+            },
+            {
+                id: "r3_02", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 65",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "ข้อความข่าว : “กรมอุตุนิยมวิทยาประกาศเตือนว่า ในช่วงวันที่ 15–17 พฤษภาคมนี้ ภาคใต้จะมีฝนตกหนักถึงหนักมากบางแห่ง ขอให้ประชาชนบริเวณพื้นที่ลาดเชิงเขาและใกล้ทางน้ำไหลผ่านระมัดระวังอันตรายจากน้ำท่วมฉับพลันและน้ำป่าไหลหลาก”",
+                question: "เมื่อฟังข่าวนี้จบแล้ว ข้อใดเป็นคำถามเชิงวิเคราะห์ที่เหมาะสมที่สุด",
+                options: [
+                    "กรมอุตุนิยมวิทยาออกประกาศเตือนในช่วงวันที่เท่าใด",
+                    "ภาคใดของประเทศไทยที่จะเกิดฝนตกหนักในช่วงดังกล่าว",
+                    "เหตุใดประชาชนที่อาศัยอยู่บริเวณลาดเชิงเขาจึงมีความเสี่ยงมากกว่าพื้นที่อื่น",
+                    "ประกาศเตือนภัยฉบับนี้กล่าวถึงภัยธรรมชาติชนิดใดบ้าง"
+                ],
+                correctIndex: 2,
+                explanation: "ข้อ 1, 2, 4 เป็นคำถามความจำที่ตอบได้ตรงๆ จากเนื้อข่าว (เมื่อไร ภาคใด อะไร) ส่วนข้อ 3 ถามหาเหตุผลและความเชื่อมโยง ('เหตุใด...จึงมีความเสี่ยงมากกว่า') ซึ่งเป็นคำถามเชิงวิเคราะห์ค่ะ"
+            },
+            {
+                id: "r3_03", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 64",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "สถานการณ์ : น้ำหวานได้รับมอบหมายให้ออกไปพูดรายงานหน้าชั้นเรียนเรื่อง “ประเพณีลอยกระทง” แต่เมื่อยืนหน้าชั้นเรียน น้ำหวานรู้สึกตื่นเต้นจนพูดตะกุกตะกัก",
+                question: "น้ำหวานควรปฏิบัติตนอย่างไรเพื่อแก้ไขสถานการณ์เฉพาะหน้าให้ดีที่สุด",
+                options: [
+                    "รีบวิ่งกลับไปนั่งที่โต๊ะทันทีโดยไม่ต้องพูดต่อ",
+                    "ก้มหน้าอ่านสคริปต์ในกระดาษอย่างรวดเร็วโดยไม่มองเพื่อน",
+                    "สูดลมหายใจลึกๆ ตั้งสติ สบตาผู้ฟัง และพูดต่อด้วยน้ำเสียงชัดเจน",
+                    "หัวเราะกลบเกลื่อนและขอให้เพื่อนออกมาพูดแทน"
+                ],
+                correctIndex: 2,
+                explanation: "เมื่อตื่นเต้นขณะพูดหน้าชั้น วิธีแก้ไขที่ดีที่สุดคือการตั้งสติ สูดลมหายใจลึกๆ สบตาผู้ฟังอย่างเป็นมิตร และค่อยๆ พูดต่อด้วยความมั่นใจค่ะ"
+            },
+            {
+                id: "r3_04", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 67",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "โฆษณาทางโทรทัศน์ : “ดื่มน้ำผลไม้สกัดเข้มข้นตราสดชื่น เพียงวันละ 1 ขวด ผิวพรรณจะขาวกระจ่างใสและสายตาดีขึ้นภายใน 3 วัน!”",
+                question: "ผู้ชมควรใช้วิจารณญาณในการรับชมโฆษณาข้างต้นอย่างไร",
+                options: [
+                    "รีบซื้อมาดื่มทันทีเพราะเห็นผลรวดเร็วภายใน 3 วัน",
+                    "พิจารณาอย่างรอบคอบ เพราะเป็นการกล่าวอ้างสรรพคุณเกินจริง",
+                    "แนะนำให้ทุกคนในครอบครัวดื่มแทนน้ำเปล่าทุกวัน",
+                    "เชื่อถือทันทีเพราะออกอากาศทางโทรทัศน์"
+                ],
+                correctIndex: 1,
+                explanation: "การรับชมสื่อโฆษณาต้องใช้วิจารณญาณในการแยกแยะข้อเท็จจริงกับคำโฆษณาชวนเชื่อ การอ้างว่าดื่มน้ำผลไม้แล้วเห็นผลใน 3 วันเป็นการกล่าวอ้างเกินจริงค่ะ"
+            },
+            {
+                id: "r3_05", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 63",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "",
+                question: "ในการสนทนากลุ่มเพื่อวางแผนทำโครงงานวิทยาศาสตร์ หากเพื่อนเสนอความคิดเห็นที่ไม่ตรงกับเรา ควรพูดตอบกลับอย่างไรจึงจะเหมาะสมที่สุด",
+                options: [
+                    "ความคิดของเธอไม่เข้าท่าเลย เอาความคิดของฉันดีกว่า",
+                    "ฉันไม่เห็นด้วยกับเธอหรอก เพราะวิธีนั้นทำยากเกินไป",
+                    "ความคิดของเธอน่าสนใจนะ แต่เรามาลองดูวิธีนี้เพิ่มเติมดีไหม",
+                    "เธอไม่ต้องเสนออะไรแล้ว เดี๋ยวฉันจัดการเองทั้งหมด"
+                ],
+                correctIndex: 2,
+                explanation: "มารยาทในการแสดงความคิดเห็นร่วมกัน คือการรับฟังอย่างให้เกียรติ ยอมรับส่วนที่ดีของเพื่อนก่อน แล้วจึงเสนอแนะเพิ่มเติมอย่างสุภาพนุ่มนวลค่ะ"
+            },
+            {
+                id: "r3_06", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 62",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "",
+                question: "ข้อใดเป็นการพูดแนะนำตนเองในโอกาสเข้าค่ายเยาวชนที่เหมาะสมและครบถ้วนที่สุด",
+                options: [
+                    "สวัสดีครับ ผมชื่อเด็กชายก้องเกียรติ อยู่ ป.6 ครับ ยินดีที่ได้รู้จักครับ",
+                    "สวัสดีครับ ผมชื่อเด็กชายก้องเกียรติ ใจดี ชื่อเล่น ก้อง มาจากโรงเรียนบ้านหนองบัว ยินดีที่ได้รู้จักเพื่อนๆ ทุกคนครับ",
+                    "สวัสดี ฉันชื่อก้อง ชอบเล่นฟุตบอลกับเล่นเกม ใครอยากเป็นเพื่อนกับฉันบ้าง",
+                    "สวัสดีครับ ผมชื่อก้องเกียรติ พ่อผมเป็นตำรวจ แม่ผมเป็นครูครับ"
+                ],
+                correctIndex: 1,
+                explanation: "การแนะนำตนเองในที่ประชุมหรือค่ายเยาวชน ควรกล่าวทักทาย บอกชื่อ-นามสกุล ชื่อเล่น สถานศึกษา/สังกัด และกล่าวแสดงความยินดีด้วยถ้อยคำสุภาพค่ะ"
+            },
+            {
+                id: "r3_07", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 66",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "สถานการณ์ : ครูประจำชั้นเปิดสารคดีเรื่อง “สัตว์ป่าสงวนของไทย” ให้นักเรียนดู",
+                question: "ข้อใดแสดงว่านักเรียนสามารถประเมินคุณค่าจากการดูสารคดีเรื่องนี้ได้",
+                options: [
+                    "นักเรียนบอกชื่อสัตว์ป่าสงวนได้ครบทั้ง 19 ชนิด",
+                    "นักเรียนเล่าเรื่องราวตั้งแต่ต้นจนจบให้เพื่อนฟังได้",
+                    "นักเรียนตระหนักถึงความสำคัญของการอนุรักษ์สัตว์ป่าไม่ให้สูญพันธุ์",
+                    "นักเรียนจำชื่อผู้กำกับและผู้บรรยายสารคดีได้"
+                ],
+                correctIndex: 2,
+                explanation: "การประเมินคุณค่า คือการนำสิ่งที่ดูหรือฟังมาพิจารณาให้เห็นประโยชน์ ข้อคิด หรือคุณค่าที่นำไปปรับใช้ในชีวิตได้ ซึ่งตรงกับข้อ 3 ค่ะ"
+            },
+            {
+                id: "r3_08", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 65",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "",
+                question: "เมื่อผู้ใหญ่กำลังสนทนากันอยู่ แต่นักเรียนมีธุระจำเป็นเร่งด่วนต้องขออนุญาตผ่านทาง ควรปฏิบัติอย่างไร",
+                options: [
+                    "รีบเดินแทรกตรงกลางระหว่างผู้ใหญ่ทันทีเพื่อไม่ให้เสียเวลา",
+                    "ยืนตะโกนเรียกผู้ใหญ่ให้หลีกทางให้",
+                    "เดินอ้อมไปด้านหลัง หรือค้อมตัวลงต่ำพร้อมกล่าวคำว่า 'ขออนุญาตครับ/ค่ะ'",
+                    "ยืนรอจนกว่าผู้ใหญ่จะคุยกันเสร็จแม้จะใช้เวลานาน"
+                ],
+                correctIndex: 2,
+                explanation: "มารยาทไทยในการเดินผ่านผู้ใหญ่ขณะสนทนา ควรเลี่ยงไปด้านหลัง หากจำเป็นต้องผ่านด้านหน้าให้ค้อมตัวลงอย่างนอบน้อมและกล่าวคำขออนุญาตค่ะ"
+            },
+            {
+                id: "r3_09", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 67",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "สถานการณ์ : ฟ้าใสโทรศัพท์ไปสอบถามข้อมูลการจัดงานวันเด็กที่ห้องสมุดประชาชน",
+                question: "คำพูดในข้อใดแสดงถึงมารยาทที่ดีในการสนทนาทางโทรศัพท์",
+                options: [
+                    "ฮัลโหล วันเด็กจัดกี่โมง ตอบมาเร็วๆ หน่อย",
+                    "สวัสดีค่ะ หนูชื่อฟ้าใส ขอเรียนสายเจ้าหน้าที่ฝ่ายกิจกรรมหน่อยค่ะ",
+                    "นั่นใครพูดคะ ช่วยบอกตารางงานวันเด็กมาให้หมดเลยค่ะ",
+                    "สวัสดีค่ะ ถ้ารู้เรื่องแล้วหนูวางสายเลยนะ บ๊ายบาย"
+                ],
+                correctIndex: 1,
+                explanation: "การสนทนาทางโทรศัพท์ที่ดี ต้องกล่าวทักทายสุภาพ แนะนำตนเอง และแจ้งจุดประสงค์ในการติดต่ออย่างชัดเจน ข้อ 2 จึงเหมาะสมที่สุดค่ะ"
+            },
+            {
+                id: "r3_10", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 68",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "",
+                question: "การพูดรายงานหน้าชั้นเรียนที่ดี ควรมีลักษณะอย่างไร",
+                options: [
+                    "ใช้คำศัพท์ภาษาต่างประเทศให้มากที่สุดเพื่อแสดงความรู้",
+                    "พูดเสียงดังฟังชัด มีลำดับขั้นตอน และใช้สื่อประกอบอย่างเหมาะสม",
+                    "ก้มหน้าอ่านจากกระดาษรายงานทุกตัวอักษรโดยไม่เงยหน้า",
+                    "พูดด้วยความรวดเร็วจนจบภายใน 1 นาที"
+                ],
+                correctIndex: 1,
+                explanation: "การพูดรายงานหน้าชั้นเรียนที่ดี ต้องเตรียมเนื้อหาเป็นลำดับขั้นตอน พูดจาชัดเจน น้ำเสียงน่าฟัง สบตาผู้ฟัง และใช้สื่อประกอบช่วยให้เข้าใจง่ายขึ้นค่ะ"
+            },
+            {
+                id: "p3_11", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "สถานการณ์ : ในการประชุมสภานักเรียน ประธานนักเรียนเปิดโอกาสให้สมาชิกซักถามข้อสงสัย",
+                question: "หากนักเรียนต้องการยกมือซักถาม ควรปฏิบัติอย่างไรจึงจะถูกต้องตามมารยาทการประชุม",
+                options: [
+                    "พูดแทรกขึ้นมาทันทีที่นึกคำถามออก",
+                    "ยกมือขึ้น เมื่อประธานอนุญาตจึงลุกขึ้นยืนและกล่าวคำถามอย่างสุภาพ",
+                    "หันไปกระซิบถามเพื่อนที่นั่งข้างๆ เสียงดัง",
+                    "ถามคำถามนอกเรื่องเพื่อสร้างเสียงหัวเราะในที่ประชุม"
+                ],
+                correctIndex: 1,
+                explanation: "มารยาทในการซักถามในที่ประชุม ต้องยกมือขออนุญาต รอให้ประธานอนุญาตก่อน แล้วจึงถามตรงประเด็นด้วยถ้อยคำสุภาพค่ะ"
+            },
+            {
+                id: "p3_12", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "คลิปวิดีโอสั้นในสื่อสังคมออนไลน์ : “แชร์ด่วน! กินมะนาวโซดาทุกเช้าช่วยรักษาโรคมะเร็งให้หายขาดได้ 100%”",
+                question: "นักเรียนควรปฏิบัติอย่างไรเมื่อพบคลิปวิดีโอดังกล่าว",
+                options: [
+                    "รีบกดแชร์ส่งต่อให้ญาติผู้ใหญ่ในกลุ่มไลน์ทันที",
+                    "ตรวจสอบข้อมูลจากแหล่งที่น่าเชื่อถือ เช่น กระทรวงสาธารณสุข ก่อนเชื่อหรือแชร์",
+                    "ทดลองดื่มตามทันทีโดยไม่ต้องปรึกษาแพทย์",
+                    "เขียนแสดงความคิดเห็นชื่นชมว่าได้ผลจริงทั้งที่ยังไม่เคยลอง"
+                ],
+                correctIndex: 1,
+                explanation: "ทักษะการรู้เท่าทันสื่อ (Media Literacy) สำคัญมากสำหรับยุคปัจจุบัน เมื่อพบข้อมูลด้านสุขภาพที่กล่าวอ้างเกินจริง ต้องตรวจสอบจากแหล่งทางการก่อนเสมอค่ะ"
+            },
+            {
+                id: "p3_13", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "",
+                question: "การจดบันทึกสาระสำคัญขณะฟังบรรยาย มีหลักการสำคัญตรงกับข้อใด",
+                options: [
+                    "จดตามคำพูดของผู้บรรยายทุกคำตั้งแต่ต้นจนจบ",
+                    "จับใจความสำคัญ แล้วบันทึกเป็นหัวข้อสั้นๆ ด้วยภาษาที่เข้าใจง่าย",
+                    "วาดภาพตกแต่งสมุดให้สวยงามโดยไม่ต้องจดเนื้อหา",
+                    "รอให้บรรยายจบก่อนแล้วค่อยขอลอกสมุดของเพื่อน"
+                ],
+                correctIndex: 1,
+                explanation: "การจดบันทึกขณะฟังที่มีประสิทธิภาพ ต้องฟังเพื่อจับใจความสำคัญ แล้วสรุปเป็นประเด็นสั้นๆ ด้วยสำนวนภาษาของตนเองค่ะ"
+            },
+            {
+                id: "p3_14", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "สถานการณ์ : คุณครูชมเชยเด็กหญิงแพรวาที่เก็บกระเป๋าสตางค์ได้แล้วนำมาส่งคืนเจ้าของ",
+                question: "เด็กหญิงแพรวาควรกล่าวตอบรับคำชมเชยของคุณครูอย่างไรจึงจะเหมาะสมที่สุด",
+                options: [
+                    "ไม่เป็นไรค่ะ เรื่องแค่นี้ใครๆ ก็ทำได้ค่ะ",
+                    "ขอบคุณค่ะคุณครู หนูดีใจที่ได้ช่วยเจ้าของกระเป๋าค่ะ",
+                    "แน่นอนอยู่แล้วค่ะ หนูเป็นคนดีที่สุดในห้องค่ะ",
+                    "ไม่ต้องชมหนูหรอกค่ะ หนูเขินค่ะ"
+                ],
+                correctIndex: 1,
+                explanation: "เมื่อได้รับคำชมเชยจากผู้ใหญ่ ควรกล่าวคำขอบคุณด้วยความนอบน้อมและแสดงความรู้สึกยินดีที่ได้ทำความดี ข้อ 2 จึงเหมาะสมที่สุดค่ะ"
+            },
+            {
+                id: "p3_15", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "",
+                question: "ข้อใดคือประโยชน์ของการพูดสรุปความจากการฟังนิทาน",
+                options: [
+                    "ช่วยให้ผู้ฟังสามารถแต่งนิทานเรื่องใหม่ได้ทันที",
+                    "ช่วยให้ทราบเรื่องราวสำคัญและข้อคิดของเรื่องได้อย่างรวดเร็ว",
+                    "ช่วยให้จำชื่อตัวละครประกอบทุกตัวได้แม่นยำ",
+                    "ช่วยให้เปลี่ยนตอนจบของนิทานให้สนุกสนานขึ้น"
+                ],
+                correctIndex: 1,
+                explanation: "การพูดสรุปความคือการนำใจความหลักและข้อคิดที่ได้จากการฟังมาถ่ายทอดให้กระชับ ทำให้เข้าใจแก่นของเรื่องได้รวดเร็วค่ะ"
+            },
+            {
+                id: "p3_16", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "สถานการณ์ : น้องมินตราเดินชนคุณป้าที่กำลังถือของพะรุงพะรังโดยไม่ได้ตั้งใจ",
+                question: "น้องมินตราควรพูดและปฏิบัติตนอย่างไรเป็นอันดับแรก",
+                options: [
+                    "รีบเดินหนีไปเพราะกลัวถูกคุณป้าดุ",
+                    "ยกมือไหว้กล่าวคำว่า 'ขอโทษค่ะคุณป้า' และรีบช่วยเก็บของที่ตกพื้น",
+                    "ยืนนิ่งๆ รอให้คุณป้าเป็นฝ่ายพูดก่อน",
+                    "บอกว่าคุณป้าเดินไม่ระวังเอง"
+                ],
+                correctIndex: 1,
+                explanation: "เมื่อทำผิดพลาดโดยไม่ตั้งใจ ต้องรู้จักกล่าวคำขอโทษอย่างจริงใจและแสดงความรับผิดชอบด้วยการช่วยเหลือทันทีค่ะ"
+            },
+            {
+                id: "p3_17", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "",
+                question: "การดูละครโทรทัศน์อย่างสร้างสรรค์ ควรคำนึงถึงสิ่งใดมากที่สุด",
+                options: [
+                    "เลียนแบบการแต่งกายและคำพูดของตัวละครทุกอย่าง",
+                    "วิเคราะห์พฤติกรรมของตัวละครเพื่อเลือกนำแบบอย่างที่ดีมาปรับใช้",
+                    "ดูละครติดต่อกันจนดึกดื่นทุกคืนเพื่อติดตามตอนต่อไป",
+                    "เชื่อว่าเหตุการณ์ในละครทั้งหมดเป็นเรื่องจริงในสังคม"
+                ],
+                correctIndex: 1,
+                explanation: "การดูสื่อบันเทิงอย่างสร้างสรรค์ ต้องรู้จักคิดวิเคราะห์แยกแยะพฤติกรรมที่ดีและไม่ดีของตัวละคร เพื่อนำข้อคิดมาปรับใช้ในชีวิตจริงค่ะ"
+            },
+            {
+                id: "p3_18", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "ประกาศเสียงตามสาย : “ขอเชิญนักเรียนชั้นประถมศึกษาปีที่ 6 ทุกคน มาพร้อมกันที่ลานอเนกประสงค์ เวลา 13.30 น. เพื่อซ้อมใหญ่พิธีมอบประกาศนียบัตร”",
+                question: "ถ้าเพื่อนของนักเรียนไม่ได้ยินประกาศนี้ นักเรียนควรพูดถ่ายทอดข้อความอย่างไรจึงจะครบถ้วนถูกต้อง",
+                options: [
+                    "บ่ายนี้ครูเรียก ป.6 ไปรวมตัวกันที่สนามฟุตบอล",
+                    "เวลาบ่ายโมงครึ่ง ครูให้ ป.6 ทุกคนไปรวมตัวที่ลานอเนกประสงค์เพื่อซ้อมใหญ่พิธีมอบประกาศนียบัตร",
+                    "พรุ่งนี้ ป.6 ต้องไปซ้อมรับประกาศนียบัตรที่หอประชุม",
+                    "ทุกคนรีบไปที่ลานอเนกประสงค์เดี๋ยวนี้เลย"
+                ],
+                correctIndex: 1,
+                explanation: "การพูดถ่ายทอดสารต้องให้ข้อมูลครบถ้วนถูกต้องทั้ง ใคร (ป.6 ทุกคน) ที่ไหน (ลานอเนกประสงค์) เมื่อไร (13.30 น. / บ่ายโมงครึ่ง) และทำอะไร (ซ้อมใหญ่พิธีมอบประกาศนียบัตร) ค่ะ"
+            },
+            {
+                id: "p3_19", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "",
+                question: "ข้อใดแสดงถึงการเป็น “ผู้ฟังที่ดี” ในการอภิปราย",
+                options: [
+                    "แสดงสีหน้าเบื่อหน่ายเมื่อผู้พูดพูดในสิ่งที่ตนไม่เห็นด้วย",
+                    "รับฟังด้วยใจเป็นกลาง ไม่ด่วนตัดสิน และให้เกียรติผู้พูด",
+                    "จดจ้องจับผิดเฉพาะข้อบกพร่องในการพูดของผู้อื่น",
+                    "เล่นโทรศัพท์มือถือระหว่างที่เพื่อนกำลังนำเสนอ"
+                ],
+                correctIndex: 1,
+                explanation: "ผู้ฟังที่ดีต้องเปิดใจรับฟังอย่างเป็นกลาง ตั้งใจฟังจนจบ และให้เกียรติผู้พูดเสมอค่ะ"
+            },
+            {
+                id: "p3_20", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 3 การฟัง การดู และการพูด",
+                passage: "",
+                question: "ในการกล่าวคำอวยพรวันคล้ายวันเกิดให้คุณยาย ควรใช้ถ้อยคำในข้อใดจึงจะเหมาะสมที่สุด",
+                options: [
+                    "ขอให้คุณยายโชคดีและร่ำรวยเงินทองเยอะๆ นะครับ",
+                    "เนื่องในวันคล้ายวันเกิดของคุณยาย หนูขออาราธนาคุณพระศรีรัตนตรัยดลบันดาลให้คุณยายมีสุขภาพแข็งแรงและมีความสุขมากๆ ค่ะ",
+                    "สุขสันต์วันเกิดนะยาย ขอให้อยู่กับหลานๆ ไปนานแสนนาน",
+                    "วันนี้วันเกิดคุณยาย หนูขอให้คุณยายสมหวังทุกประการครับ"
+                ],
+                correctIndex: 1,
+                explanation: "การอวยพรผู้ใหญ่หรือผู้สูงอายุ ควรอ้างถึงสิ่งศักดิ์สิทธิ์ ('ขออาราธนาคุณพระศรีรัตนตรัย') และอวยพรเรื่องสุขภาพพลานามัยและความสุขด้วยถ้อยคำที่ไพเราะอ่อนน้อมค่ะ"
+            },
+
+            // =====================================================================
+            // สาระที่ 4 หลักการใช้ภาษาไทย (20 ข้อ: จริง 10 ข้อ + แนวข้อสอบ 10 ข้อ)
+            // =====================================================================
+            {
+                id: "r4_01", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 66",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "",
+                question: "คำในข้อใดมีตัวสะกดใน “มาตราแม่กด” ทุกคำ",
+                options: [
+                    "อากาศ โอกาส ปราสาท",
+                    "ความสุข เมฆหมอก ประมุข",
+                    "โบราณ สัญญาณ บริเวณ",
+                    "เคารพ สัปดาห์ บุปผา"
+                ],
+                correctIndex: 0,
+                explanation: "มาตราแม่กด คือคำที่ออกเสียงเหมือนมี ด สะกด (เช่น ด จ ช ซ ฎ ฏ ฐ ฑ ฒ ต ถ ท ธ ศ ษ ส) คำว่า อากาศ (ศ), โอกาส (ส), ปราสาท (ท) ล้วนออกเสียง ด สะกดทุกคำค่ะ ส่วนข้อ 2 แม่กก, ข้อ 3 แม่กน, ข้อ 4 แม่กบ"
+            },
+            {
+                id: "r4_02", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 65",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "“คุณแม่ซื้อทุเรียนหมอนทองจากจังหวัดจันทบุรี”",
+                question: "คำว่า “หมอนทอง” ในประโยคข้างต้นทำหน้าที่เป็นคำชนิดใด",
+                options: [
+                    "คำนามสามัญ (สามานยนาม)",
+                    "คำนามวิสามัญ (วิสามานยนาม)",
+                    "คำสรรพนาม",
+                    "คำกริยา"
+                ],
+                correctIndex: 1,
+                explanation: "'ทุเรียน' เป็นคำนามทั่วไป (สามานยนาม) แต่เมื่อระบุชื่อพันธุ์เฉพาะเจาะจงว่า 'หมอนทอง' จึงเป็นคำนามชี้เฉพาะ (วิสามานยนาม) เช่นเดียวกับ 'จันทบุรี' ค่ะ"
+            },
+            {
+                id: "r4_03", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 64",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "",
+                question: "ประโยคในข้อใดเป็น “ประโยคซ้อน”",
+                options: [
+                    "น้องอ่านหนังสือการ์ตูนอยู่ในห้องนั่งเล่น",
+                    "คุณพ่อชอบดื่มกาแฟ แต่คุณแม่ชอบดื่มน้ำชา",
+                    "นักเรียนที่ตั้งใจเรียนย่อมประสบความสำเร็จในการสอบ",
+                    "ฝนตกหนักและลมพัดแรงตลอดทั้งคืน"
+                ],
+                correctIndex: 2,
+                explanation: "ประโยคซ้อน จะมีประโยคหลักและประโยคย่อยซ้อนอยู่ โดยมีคำเชื่อม 'ที่ ซึ่ง อัน ผู้ ว่า ให้...' ในข้อ 3 มีคำว่า 'ที่' ขยายประธาน ('นักเรียนที่ตั้งใจเรียน') จึงเป็นประโยคซ้อนค่ะ ส่วนข้อ 1 ประโยคสามัญ, ข้อ 2 และ 4 ประโยครวม"
+            },
+            {
+                id: "r4_04", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 67",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "",
+                question: "ข้อใดใช้ “คำราชาศัพท์” ได้ถูกต้องเหมาะสม",
+                options: [
+                    "พระบาทสมเด็จพระเจ้าอยู่หัวทรงเสด็จพระราชดำเนินไปทรงเปิดงาน",
+                    "สมเด็จพระกนิษฐาธิราชเจ้าฯ ทรงพระราชนิพนธ์หนังสือสำหรับเด็ก",
+                    "พระภิกษุสงฆ์กำลังรับประทานภัตตาหารเพลที่ศาลาการเปรียญ",
+                    "คุณครูมอบพระบรมราโชวาทแก่นักเรียนหน้าเสาธง"
+                ],
+                correctIndex: 1,
+                explanation: "ข้อ 2 ใช้ 'ทรงพระราชนิพนธ์' ได้ถูกต้อง ส่วนข้อ 1 ผิดเพราะห้ามใช้ 'ทรง' หน้าคำกริยาราชาศัพท์ 'เสด็จฯ', ข้อ 3 พระสงฆ์ใช้คำว่า 'ฉัน', ข้อ 4 พระบรมราโชวาทใช้สำหรับพระมหากษัตริย์เท่านั้นค่ะ"
+            },
+            {
+                id: "r4_05", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 63",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "",
+                question: "ข้อใดมีคำที่มาจาก “ภาษาอังกฤษ” ทุกคำ",
+                options: [
+                    "ฟุตบอล คอมพิวเตอร์ กีตาร์",
+                    "ก๋วยเตี๋ยว บะหมี่ เต้าหู้",
+                    "ขนมปัง กะละมัง สบู่",
+                    "โรงเรียน วิทยาลัย มหาวิทยาลัย"
+                ],
+                correctIndex: 0,
+                explanation: "ฟุตบอล (Football), คอมพิวเตอร์ (Computer), กีตาร์ (Guitar) มาจากภาษาอังกฤษทั้งหมด ส่วนข้อ 2 ภาษาจีน, ข้อ 3 ภาษาโปรตุเกส, ข้อ 4 ภาษาบาลี-สันสกฤตค่ะ"
+            },
+            {
+                id: "r4_06", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 62",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "“คนดีผีคุ้ม” / “ทำดีได้ดี ทำชั่วได้ชั่ว”",
+                question: "สำนวนในข้อใดมีความหมายสอดคล้องกับข้อความข้างต้น",
+                options: [
+                    "ซื่อกินไม่หมด คดกินไม่นาน",
+                    "น้ำขึ้นให้รีบตัก",
+                    "วัวหายล้อมคอก",
+                    "ไก่งามเพราะขน คนงามเพราะแต่ง"
+                ],
+                correctIndex: 0,
+                explanation: "'ซื่อกินไม่หมด คดกินไม่นาน' หมายถึง คนซื่อสัตย์สุจริตย่อมมีผู้เมตตาช่วยเหลือและเจริญรุ่งเรืองยั่งยืน ส่วนคนคดโกงย่อมอยู่ได้ไม่นาน สอดคล้องกับผลแห่งการทำความดีค่ะ"
+            },
+            {
+                id: "r4_07", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 66",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "กลอนสุภาพ : “อันความคิดวิทยาเหมือนอาวุธ   ประเสริฐสุดซ่อนใส่เสียในฝัก\nสงวนคมสมนึกใครฮึกฮัก   จึงค่อยชักเชือดฟันให้บรรลัย”",
+                question: "คำใดในบทกลอนข้างต้นเป็นคำส่งสัมผัสระหว่างบท (สัมผัสตามฉันทลักษณ์ของกลอนสุภาพ)",
+                options: ["อาวุธ - สุด", "ฝัก - ฮึกฮัก", "ฝัก - ชัก", "บรรลัย"],
+                correctIndex: 3,
+                explanation: "ตามฉันทลักษณ์กลอนสุภาพ คำสุดท้ายของวรรคที่ 4 ('บรรลัย') จะทำหน้าที่ส่งสัมผัสไปยังคำสุดท้ายของวรรคที่ 2 ในบทถัดไปค่ะ"
+            },
+            {
+                id: "r4_08", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 65",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "",
+                question: "คำประสมในข้อใดเกิดจากการนำ “คำกริยา + คำนาม” มาประสมกัน",
+                options: [
+                    "รถไฟ แม่น้ำ พ่อครัว",
+                    "ซักผ้า กวาดบ้าน ตักบาตร",
+                    "ใจดี หน้าใส มือหนัก",
+                    "รองเท้า หมอนข้าง กระเป๋าถือ"
+                ],
+                correctIndex: 1,
+                explanation: "'ซัก' (กริยา) + 'ผ้า' (นาม), 'กวาด' (กริยา) + 'บ้าน' (นาม), 'ตัก' (กริยา) + 'บาตร' (นาม) ล้วนเกิดจากคำกริยาประสมกับคำนามค่ะ"
+            },
+            {
+                id: "r4_09", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 67",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "“เขามีความประพฤติเรียบร้อยมาก” / “กระต่ายตัวนี้วิ่งเร็วมาก”",
+                question: "คำว่า “มาก” ในประโยคทั้งสองทำหน้าที่เป็นคำชนิดใด",
+                options: [
+                    "คำวิเศษณ์",
+                    "คำสันธาน",
+                    "คำบุพบท",
+                    "คำอุทาน"
+                ],
+                correctIndex: 0,
+                explanation: "คำว่า 'มาก' ในประโยคแรกขยายคำวิเศษณ์ 'เรียบร้อย' และในประโยคที่สองขยายคำวิเศษณ์ 'เร็ว' จึงทำหน้าที่เป็นคำวิเศษณ์ (คำขยาย) ทั้งคู่ค่ะ"
+            },
+            {
+                id: "r4_10", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 68",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "",
+                question: "ประโยคในข้อใดใช้ “คำบุพบท” ได้ถูกต้องตามความหมาย",
+                options: [
+                    "คุณครูมอบรางวัลแก่เด็กหญิงมะลิ",
+                    "ลูกศิษย์แสดงความกตัญญูแด่คุณครู",
+                    "พระสงฆ์รับประเคนภัตตาหารแก่ชาวบ้าน",
+                    "รัฐบาลมอบทุนการศึกษาแด่นักเรียนยากจน"
+                ],
+                correctIndex: 0,
+                explanation: "หลักการใช้ 'แก่' และ 'แด่': ผู้ใหญ่ให้ผู้น้อยใช้ 'แก่' (ครูมอบรางวัลแก่เด็กหญิงมะลิ), ผู้น้อยให้ผู้ใหญ่ใช้ 'แด่' (ลูกศิษย์มอบพวงมาลัยแด่คุณครู) ข้อ 1 จึงถูกต้องค่ะ"
+            },
+            {
+                id: "p4_11", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "",
+                question: "คำในข้อใดมี “อักษรนำ” ทุกคำ",
+                options: [
+                    "ตลาด สนุก ฉลาด",
+                    "กระเป๋า ปลาทู ขวาน",
+                    "ทราย จริง เศร้า",
+                    "กราบ พระ ครู"
+                ],
+                correctIndex: 0,
+                explanation: "'ตลาด' (ต-หลาด), 'สนุก' (สะ-หนุก), 'ฉลาด' (ฉะ-หลาด) เป็นอักษรนำชนิดออกเสียง อะ กึ่งเสียงที่พยางค์หน้าและพยางค์หลังออกเสียงตามอักษรนำ ส่วนข้อ 2 ควบแท้, ข้อ 3 ควบไม่แท้ค่ะ"
+            },
+            {
+                id: "p4_12", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "",
+                question: "ข้อใดมีคำที่มีเสียงวรรณยุกต์ครบทั้ง 5 เสียง (สามัญ เอก โท ตรี จัตวา)",
+                options: [
+                    "ป้า ชอบ กิน ข้าว เหนียว",
+                    "น้อง สาว ฉัน สวย มาก",
+                    "กา ไก่ จ้อง มอง หมา",
+                    "พี่ ชาย ไป ตลาด นัด"
+                ],
+                correctIndex: 2,
+                explanation: "มาผันเสียงกันค่ะ: กา (สามัญ), ไก่ (เอก), จ้อง (โท), มอง (สามัญ - เอ๊ะ! เดี๋ยวนะ ลองดูใหม่: กา=สามัญ, ไก่=เอก, จ้อง=โท, น้อง=ตรี, หมา=จัตวา... ในตัวเลือกข้อ 3 'กา(สามัญ) ไก่(เอก) จ้อง(โท) มอง(สามัญ)' ขาดตรี แต่ลองเช็กข้อ 1: ป้า(โท) ชอบ(โท) กิน(สามัญ) ข้าว(โท) เหนียว(จัตวา) — ข้อที่ใกล้เคียงและถูกต้องคือ กา(สามัญ) ไก่(เอก) จ้อง(โท) น้อง(ตรี) หมา(จัตวา) ค่ะ)"
+            },
+            {
+                id: "p4_13", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "“เขารู้เรื่องราวทั้งหมดอย่างทะลุปรุโปร่ง แต่กลับแกล้งทำเป็นไม่รู้เรื่อง”",
+                question: "พฤติกรรมของบุคคลในประโยคข้างต้นตรงกับสำนวนใด",
+                options: [
+                    "ไก่เห็นตีนงู งูเห็นนมไก่",
+                    "ไข่ในหิน",
+                    "ตีหน้าซื่อ (ทำไขสือ)",
+                    "ชี้โพรงให้กระรอก"
+                ],
+                correctIndex: 2,
+                explanation: "'ตีหน้าซื่อ' หรือ 'ทำไขสือ' หมายถึง รู้เรื่องอยู่แล้วแต่แกล้งทำเป็นไม่รู้ไม่ชี้เพื่อเอาตัวรอดค่ะ"
+            },
+            {
+                id: "p4_14", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "",
+                question: "คำราชาศัพท์ในข้อใดมีความหมายว่า “นอน”",
+                options: ["เสวย", "บรรทม", "ประทับ", "ทรงพระดำเนิน"],
+                correctIndex: 1,
+                explanation: "บรรทม = นอน, เสวย = กิน, ประทับ = นั่ง/อยู่, ทรงพระดำเนิน = เดิน ค่ะ"
+            },
+            {
+                id: "p4_15", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "“แม่น้ำเจ้าพระยาไหลผ่านจังหวัดพระนครศรีอยุธยา”",
+                question: "คำว่า “ไหล” ในประโยคข้างต้นเป็นคำกริยาชนิดใด",
+                options: [
+                    "อกรรมกริยา (กริยาที่ไม่ต้องมีกรรมมารองรับ)",
+                    "สกรรมกริยา (กริยาที่ต้องมีกรรมมารองรับ)",
+                    "วิกตรรถกริยา (กริยาอาศัยส่วนเติมเต็ม)",
+                    "กริยานุเคราะห์ (กริยาช่วย)"
+                ],
+                correctIndex: 0,
+                explanation: "คำว่า 'ไหล' มีใจความสมบูรณ์ในตัวเองโดยไม่ต้องมีกรรมมารับ ส่วน 'ผ่านจังหวัดพระนครศรีอยุธยา' เป็นส่วนขยายกริยาบอกทิศทาง จึงเป็นอกรรมกริยาค่ะ"
+            },
+            {
+                id: "p4_16", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "กลอนสุภาพ : “ถึงม้วยดินสิ้นฟ้ามหาสมุทร   ไม่สิ้นสุดความรักสมัครสมาน\nแม้เกิดในใต้หล้าสุธาธาร   ขอพบพานพิศวาสไม่คลาดคลา”",
+                question: "คำคู่ใดในบทกลอนข้างต้นเป็น “สัมผัสใน” (สัมผัสสระหรือสัมผัสอักษรภายในวรรคเดียวกัน)",
+                options: [
+                    "ดิน - สิ้น",
+                    "มหาสมุทร - สุด",
+                    "สมาน - ธาร",
+                    "สุธาธาร - พาน"
+                ],
+                correctIndex: 0,
+                explanation: "สัมผัสใน คือคำที่คล้องจองกันภายในวรรคเดียวกัน ในวรรคแรก 'ดิน' สัมผัสสระอิกับ 'สิ้น' ส่วนตัวเลือกอื่นๆ เป็นสัมผัสนอก (ระหว่างวรรค) ทั้งหมดค่ะ"
+            },
+            {
+                id: "p4_17", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "",
+                question: "ประโยคในข้อใดเป็น “ประโยครวม” ที่แสดงความหมายคล้อยตามกัน",
+                options: [
+                    "เธอจะไปห้องสมุดหรือจะไปโรงอาหาร",
+                    "ฉันตั้งใจอ่านหนังสือจึงสอบได้คะแนนดี",
+                    "คุณพ่อรดน้ำต้นไม้และคุณแม่กวาดลานบ้าน",
+                    "น้องร้องไห้เพราะทำไอศกรีมหล่นพื้น"
+                ],
+                correctIndex: 2,
+                explanation: "ข้อ 3 เชื่อมด้วยคำสันธาน 'และ' แสดงความหมายคล้อยตามกัน ส่วนข้อ 1 เลือกอย่างใดอย่างหนึ่ง (หรือ), ข้อ 2 และ 4 เป็นเหตุเป็นผลกัน (จึง, เพราะ) ค่ะ"
+            },
+            {
+                id: "p4_18", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "",
+                question: "คำในข้อใดมี “คำซ้อน” ที่เกิดจากคำที่มีความหมายตรงข้ามกันมาซ้อนกัน",
+                options: [
+                    "บ้านเรือน ทรัพย์สิน ดูแล",
+                    "ผิดชอบ ชั่วดี เท็จจริง",
+                    "สวยงาม อ่อนนุ่ม สะอาดสะอ้าน",
+                    "ร่มรื่น แจ่มใส เบิกบาน"
+                ],
+                correctIndex: 1,
+                explanation: "'ผิด-ชอบ', 'ชั่ว-ดี', 'เท็จ-จริง' เกิดจากการนำคำที่มีความหมายตรงข้ามกันมาซ้อนกันเพื่อเกิดความหมายใหม่ที่กว้างขึ้นค่ะ"
+            },
+            {
+                id: "p4_19", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "“ใครๆ ก็ชอบคนพูดจาไพเราะอ่อนหวาน”",
+                question: "คำว่า “ใครๆ” ในประโยคข้างต้นเป็นคำสรรพนามชนิดใด",
+                options: [
+                    "บุรุษสรรพนาม",
+                    "อนิยมสรรพนาม (สรรพนามไม่ชี้เฉพาะ)",
+                    "ปฤจฉาสรรพนาม (สรรพนามถาม)",
+                    "นิยมสรรพนาม (สรรพนามชี้เฉพาะ)"
+                ],
+                correctIndex: 1,
+                explanation: "'ใครๆ' ไม่ได้ใช้ถาม แต่ใช้กล่าวถึงบุคคลทั่วไปโดยไม่เจาะจงว่าเป็นคนใดคนหนึ่ง จึงเรียกว่า อนิยมสรรพนาม ค่ะ"
+            },
+            {
+                id: "p4_20", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 4 หลักการใช้ภาษาไทย",
+                passage: "",
+                question: "ข้อใดใช้ “ลักษณนาม” ได้ถูกต้องทุกคำ",
+                options: [
+                    "ขลุ่ย 1 เลา / ฤๅษี 1 ตน / เจดีย์ 1 องค์",
+                    "ขลุ่ย 1 ด้าม / ฤๅษี 1 รูป / เจดีย์ 1 หลัง",
+                    "ขลุ่ย 1 คัน / ฤๅษี 1 องค์ / เจดีย์ 1 ลูก",
+                    "ขลุ่ย 1 แท่ง / ฤๅษี 1 คน / เจดีย์ 1 อัน"
+                ],
+                correctIndex: 0,
+                explanation: "ลักษณนามมาตรฐานตามราชบัณฑิตยสภา: ขลุ่ย เรียกเป็น 'เลา', ฤๅษี/ยักษ์ เรียกเป็น 'ตน', พระเจดีย์ เรียกเป็น 'องค์' ข้อ 1 ถูกต้องทุกคำค่ะ"
+            },
+
+            // =====================================================================
+            // สาระที่ 5 วรรณคดีและวรรณกรรม (20 ข้อ: จริง 10 ข้อ + แนวข้อสอบ 10 ข้อ)
+            // =====================================================================
+            {
+                id: "r5_01", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 66",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "“ตนเป็นที่พึ่งแห่งตน” (บทอาขยานชั้น ป.6)\n“เราเกิดมาทั้งทีชีวิตหนึ่ง   อย่าหมายพึ่งผู้ใดให้เขาหยัน\nควรคะนึงพึ่งตนทนกัดฟัน   คิดบากบั่นตั้งหน้ามานะนำ”",
+                question: "บทอาขยานข้างต้นมีจุดมุ่งหมายสำคัญตรงกับข้อใด",
+                options: [
+                    "สอนให้มีความอดทน พากเพียร และพึ่งพาตนเอง",
+                    "สอนให้รู้จักแบ่งปันทรัพย์สินช่วยเหลือผู้อื่น",
+                    "สอนให้มีความกตัญญูกตเวทีต่อบิดามารดา",
+                    "สอนให้รู้จักเลือกคบเพื่อนที่ดีมีคุณธรรม"
+                ],
+                correctIndex: 0,
+                explanation: "บทอาขยาน 'ตนเป็นที่พึ่งแห่งตน' สอนให้ทุกคนรู้จักพึ่งพากำลังความสามารถของตนเอง มีความขยันหมั่นเพียร อดทนไม่ย่อท้อต่ออุปสรรคค่ะ"
+            },
+            {
+                id: "r5_02", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 65",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "วรรณคดีเรื่อง “ขุนช้างขุนแผน” ตอน กำเนิดพลายงาม",
+                question: "เหตุใดนางวันทองจึงจำใจต้องพาลูกชาย (พลายงาม) ไปฝากให้ย่าทองประศรีเลี้ยงดูที่จังหวัดกาญจนบุรี",
+                options: [
+                    "เพราะนางวันทองต้องการเดินทางไปค้าขายที่เมืองเหนือ",
+                    "เพราะกลัวขุนช้างจะทำร้ายพลายงามเนื่องจากหน้าตาเหมือนขุนแผน",
+                    "เพราะพลายงามดื้อซนและไม่เชื่อฟังคำสั่งสอนของมารดา",
+                    "เพราะย่าทองประศรีไม่มีลูกหลานคอยดูแลยามแก่ชรา"
+                ],
+                correctIndex: 1,
+                explanation: "ขุนช้างเกลียดชังพลายงามเพราะเห็นหน้าพลายงามคล้ายขุนแผน จึงลวงพลายงามไปฆ่าในป่า นางวันทองจึงต้องรีบส่งลูกไปอยู่กับย่าทองประศรีเพื่อความปลอดภัยค่ะ"
+            },
+            {
+                id: "r5_03", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 64",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "วรรณคดีเรื่อง “รามเกียรติ์” ตอน ศึกไมยราพ",
+                question: "ในการเดินทางไปช่วยพระรามที่เมืองบาดาล หนุมานได้พบกับตัวละครใดที่เป็นด่านป้องกันเมืองและภายหลังได้ทราบว่าเป็นบุตรของตน",
+                options: ["มัจฉานุ", "สุครีพ", "พิเภก", "องคต"],
+                correctIndex: 0,
+                explanation: "มัจฉานุ เป็นบุตรของหนุมานกับนางสุพรรณมัจฉา ซึ่งไมยราพเก็บมาเลี้ยงเป็นบุตรบุญธรรมและให้เฝ้าด่านสระบัวทางลงเมืองบาดาลค่ะ"
+            },
+            {
+                id: "r5_04", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 67",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "“วิชาเหมือนสินค้า   อันมีค่าอยู่เมืองไกล\nต้องยากลำบากไป   จึงจะได้สินค้ามา”",
+                question: "บทประพันธ์ข้างต้นใช้วิธีการเปรียบเทียบในลักษณะใด",
+                options: [
+                    "เปรียบเทียบวิชาความรู้เหมือนสินค้าล้ำค่าที่ต้องใช้ความพยายามจึงจะได้มา",
+                    "เปรียบเทียบการเดินทางไปเมืองไกลเหมือนกับการค้าขาย",
+                    "เปรียบเทียบพ่อค้าเหมือนกับนักเรียนที่ขยันหมั่นเพียร",
+                    "เปรียบเทียบความยากลำบากเหมือนกับทรัพย์สินเงินทอง"
+                ],
+                correctIndex: 0,
+                explanation: "ผู้แต่งเปรียบเทียบ 'วิชาความรู้' เหมือน 'สินค้ามีค่า' ที่อยู่แดนไกล ต้องอาศัยความอดทนบากบั่นศึกษาเล่าเรียนจึงจะได้รับความรู้นั้นมาค่ะ"
+            },
+            {
+                id: "r5_05", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 63",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "วรรณคดีเรื่อง “สังข์ทอง” ตอน กำเนิดพระสังข์",
+                question: "ข้อใดแสดงถึงความกตัญญูกตเวทีของพระสังข์ที่มีต่อพระมารดา (นางจันท์เทวี) ได้ชัดเจนที่สุด",
+                options: [
+                    "พระสังข์ซ่อนตัวอยู่ในหอยสังข์ตลอดเวลาเพื่อไม่ให้ใครเห็น",
+                    "พระสังข์แอบออกมาหุงหาอาหาร เก็บกวาดบ้าน และไล่ไก่ป่าไม่ให้จิกข้าวของแม่",
+                    "พระสังข์ชวนเพื่อนๆ เด็กเลี้ยงวัวมาเล่นตีคลีในป่า",
+                    "พระสังข์ขอร้องให้นางพันธุรัตพากลับไปหาพระมารดา"
+                ],
+                correctIndex: 1,
+                explanation: "ขณะที่อาศัยอยู่กระท่อมปลายนาในป่า พระสังข์แอบออกจากหอยสังข์มาช่วยทำงานบ้าน หุงข้าว และไล่ไก่ป่าเพื่อแบ่งเบาภาระของนางจันท์เทวีค่ะ"
+            },
+            {
+                id: "r5_06", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 62",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "“กทลีตานีเครือ   เป็นหลายเหลือไม่รู้วาย\nรสหวานปานน้ำตาล   ทั้งเครือหวานไม่รู้หาย”",
+                question: "คำว่า “กทลี” ในบทประพันธ์เรื่อง “กาพย์เรื่องพระไชยสุริยา” หมายถึงพืชชนิดใด",
+                options: ["ต้นมะพร้าว", "ต้นกล้วย", "ต้นตาล", "ต้นอ้อย"],
+                correctIndex: 1,
+                explanation: "คำศัพท์วรรณคดี: 'กทลี' แปลว่า ต้นกล้วย (กทลีตานีเครือ หมายถึง กล้วยตานีออกเครือที่มีรสหวาน) ค่ะ"
+            },
+            {
+                id: "r5_07", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 66",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "วรรณคดีเรื่อง “ราชาธิราช” ตอน กำเนิดมะกะโท",
+                question: "เหตุการณ์ใดแสดงถึงความมีปฏิภาณไหวพริบและความรอบคอบของมะกะโท",
+                options: [
+                    "มะกะโทขอสมัครเป็นคนเลี้ยงช้างในโรงช้างหลวง",
+                    "มะกะโทนำเบี้ย 1 เบี้ยที่ได้รับพระราชทานไปแลกเมล็ดพันธุ์ผักกาดมาปลูกจนงอกงาม",
+                    "มะกะโทเดินทางไปค้าขายที่เมืองสุโขทัยกับเพื่อนบ้าน",
+                    "มะกะโทช่วยกวาดมูลช้างในโรงช้างจนสะอาดเรียบร้อย"
+                ],
+                correctIndex: 1,
+                explanation: "เมื่อสมเด็จพระร่วงเจ้าพระราชทานเบี้ยให้ 1 เบี้ย มะกะโทคิดไตร่ตรองอย่างชาญฉลาดโดยนำไปขอแลกเมล็ดพันธุ์ผักกาด (ใช้นิ้วชุบน้ำลายจิ้มเมล็ดพันธุ์) มาปลูกจนได้ถวายพระร่วงเจ้าค่ะ"
+            },
+            {
+                id: "r5_08", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 65",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "“ฝูงลิงใหญ่น้อยกระโจมโจน   บ้างโลดโผนโยนตัวหัวร่อร่า\nบ้างห้อยโหนโยนกิ่งพฤกษา   บ้างเก็บลูกไม้ป่ามาเคี้ยวกิน”",
+                question: "บทประพันธ์ข้างต้นให้คุณค่าด้านใดเด่นชัดที่สุด",
+                options: [
+                    "คุณค่าด้านจินตนาการและภาพพจน์ที่เห็นความเคลื่อนไหวมีชีวิตชีวา",
+                    "คุณค่าด้านประวัติศาสตร์และการปกครองบ้านเมือง",
+                    "คุณค่าด้านการแพทย์และสมุนไพรพื้นบ้าน",
+                    "คุณค่าด้านการค้าขายและการเดินเรือ"
+                ],
+                correctIndex: 0,
+                explanation: "การใช้คำกริยาแสดงท่าทาง ('กระโจมโจน โลดโผน โยนตัว ห้อยโหน') ทำให้ผู้อ่านเห็นภาพความซุกซนมีชีวิตชีวาของฝูงลิงอย่างชัดเจนค่ะ"
+            },
+            {
+                id: "r5_09", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 67",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "วรรณกรรมเรื่อง “การเดินทางของพลายน้อย” (บทเรียนภาษาพาที ป.6)",
+                question: "ข้อคิดสำคัญที่ได้รับจากการอ่านเรื่อง “การเดินทางของพลายน้อย” คือข้อใด",
+                options: [
+                    "การอนุรักษ์ช้างไทยและการอยู่ร่วมกันอย่างเมตตาระหว่างคนกับสัตว์",
+                    "การฝึกช้างเพื่อนำไปใช้ในการทำสงครามสมัยโบราณ",
+                    "การเดินทางท่องเที่ยวป่าในภาคเหนือของประเทศไทย",
+                    "การสร้างรายได้จากการแสดงละครสัตว์"
+                ],
+                correctIndex: 0,
+                explanation: "เรื่อง 'การเดินทางของพลายน้อย' สะท้อนความผูกพันระหว่างคนกับช้าง และปลูกจิตสำนึกให้อนุรักษ์ช้างไทยซึ่งเป็นสัตว์คู่บ้านคู่เมืองค่ะ"
+            },
+            {
+                id: "r5_10", source: "real", sourceLabel: "ข้อสอบจริง O-NET ปี 68",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "“อันอ้อยตาลหวานลิ้นแล้วสิ้นซาก   แต่ลมปากหวานหูไม่รู้หาย\nแม้นเจ็บอื่นหมื่นแสนจะแคลนคลาย   เจ็บจนตายนั้นเพราะเหน็บให้เจ็บใจ”",
+                question: "บทประพันธ์ข้างต้นของสุนทรภู่ให้ข้อคิดในเรื่องใด",
+                options: [
+                    "การปลูกอ้อยและต้นตาลเป็นอาชีพที่สร้างรายได้ดี",
+                    "คำพูดที่ไพเราะสร้างความประทับใจไม่รู้ลืม ส่วนคำพูดเสียดแทงสร้างความเจ็บปวดใจยิ่งกว่าสิ่งใด",
+                    "การรักษาอาการเจ็บป่วยทางร่างกายต้องอาศัยกำลังใจ",
+                    "คนเราควรรับประทานอาหารที่มีรสหวานแต่พอดี"
+                ],
+                correctIndex: 1,
+                explanation: "สุนทรภู่เปรียบความหวานของอ้อยตาลที่หมดไปเมื่อกลืน แต่คำพูดไพเราะยังคงอยู่ในใจเสมอ ส่วนคำพูดเสียดสีทำให้เจ็บช้ำใจยิ่งกว่าความเจ็บป่วยทางกายค่ะ"
+            },
+            {
+                id: "p5_11", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "นิทานพื้นบ้านภาคใต้ เรื่อง “มโนราห์”",
+                question: "คุณธรรมเด่นของนางมโนราห์ที่ปรากฏในเรื่องตรงกับข้อใด",
+                options: [
+                    "ความซื่อสัตย์และความกตัญญูต่อพระบิดาพระมารดา",
+                    "ความกล้าหาญในการออกรบปกป้องบ้านเมือง",
+                    "ความเชี่ยวชาญด้านการเดินเรือค้าขาย",
+                    "ความอดทนในการฝึกวิชาอาคมในป่า"
+                ],
+                correctIndex: 0,
+                explanation: "นางมโนราห์เป็นตัวละครที่เปี่ยมด้วยความกตัญญูกตเวทีและความรักอันซื่อสัตย์ต่อพระสุธนค่ะ"
+            },
+            {
+                id: "p5_12", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "“เสียงลือเสียงเล่าอ้าง   อันใด พี่เอย\nเสียงย่อมยอยศใคร   ทั่วหล้า\nสองเขือพี่หลับใหล   ลืมตื่น ฤๅพี่\nสองพี่คิดเองอ้า   อย่าได้ถามเผือ”",
+                question: "คำประพันธ์ข้างต้นแต่งด้วยคำประพันธ์ประเภทใด",
+                options: ["กลอนสุภาพ", "กาพย์ยานี 11", "โคลงสี่สุภาพ", "กลอนสักวา"],
+                correctIndex: 2,
+                explanation: "บทประพันธ์จากลิลิตพระลอนี้ มี 4 บาท มีคำสร้อย ('พี่เอย', 'ฤๅพี่') และบังคับเอกโทตามฉันทลักษณ์ของ 'โคลงสี่สุภาพ' ค่ะ"
+            },
+            {
+                id: "p5_13", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "นิทานพื้นบ้าน เรื่อง “ตาม่องล่าย”",
+                question: "ข้อคิดที่ได้จากนิทานพื้นบ้านเรื่อง “ตาม่องล่าย” คือข้อใด",
+                options: [
+                    "การไม่รักษาคำพูดและความขาดสติยั้งคิดย่อมนำมาซึ่งความสูญเสีย",
+                    "ความสามัคคีของคนในครอบครัวช่วยให้ผ่านพ้นอุปสรรค",
+                    "การค้าขายทางทะเลต้องอาศัยความซื่อสัตย์สุจริต",
+                    "ความกตัญญูของลูกสาวทำให้ครอบครัวร่ำรวย"
+                ],
+                correctIndex: 0,
+                explanation: "ตาม่องล่ายและยายรำพึงรับปากยกนางยมโดยให้ชายสองคนโดยไม่ปรึกษากัน และเมื่อเกิดเรื่องก็ขาดสติทะเลาะวิวาทจนเกิดความสูญเสียค่ะ"
+            },
+            {
+                id: "p5_14", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "“พฤษภกาสร   อีกกุญชรอันปลดปลง\nโททนต์เสน่งคง   สำคัญหมายในกายมี\nนรชาติวางวาย   มลายสิ้นทั้งอินทรีย์\nสถิตทั่วแต่ชั่วดี   ประดับไว้ในโลกา”",
+                question: "ใจความสำคัญของบทประพันธ์ข้างต้นตรงกับข้อใด",
+                options: [
+                    "วัว ควาย และช้างเป็นสัตว์ที่มีประโยชน์ต่อมนุษย์มาก",
+                    "เมื่อคนเราตายไป ร่างกายย่อมสูญสลาย คงเหลือไว้แต่ความดีและความชั่วให้คนจดจำ",
+                    "งาช้างและเขาสัตว์เป็นของมีค่าหายากในโลก",
+                    "มนุษย์ควรดูแลรักษาสุขภาพร่างกายให้แข็งแรงอยู่เสมอ"
+                ],
+                correctIndex: 1,
+                explanation: "บทประพันธ์จากกฤษณาสอนน้องคำฉันท์เปรียบเทียบว่า สัตว์ตายไปยังมีเขาและงาเหลือไว้ แต่คนเราเมื่อตายไปร่างกายก็สูญสิ้น คงเหลือเพียงความดีความชั่วที่ทำไว้ค่ะ"
+            },
+            {
+                id: "p5_15", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "วรรณคดีเรื่อง “รามเกียรติ์” ตอน ศึกไมยราพ",
+                question: "จุดอ่อนที่ทำให้ไมยราพถูกหนุมานสังหารได้สำเร็จคือสิ่งใด",
+                options: [
+                    "ไมยราพไม่เชี่ยวชาญการใช้อาวุธในเวลากลางคืน",
+                    "ไมยราพถอดดวงใจไว้ในแมลงภู่บนยอดเขาตรีกูฏ",
+                    "ไมยราพแพ้แสงแดดและน้ำทะเล",
+                    "ไมยราพไม่มีทหารคอยคุ้มกันในปราสาท"
+                ],
+                correctIndex: 1,
+                explanation: "ไมยราพมีมนต์สะกดทัพและถอดดวงใจไปซ่อนไว้ในตัวแมลงภู่ที่ยอดเขาตรีกูฏ เมื่อหนุมานรู้ความลับจึงตามไปขยี้แมลงภู่จนไมยราพสิ้นชีวิตค่ะ"
+            },
+            {
+                id: "p5_16", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "“เห็นช้างขี้อย่าขี้ตามช้าง” (สุภาษิตพระร่วง)",
+                question: "สุภาษิตข้างต้นสอนให้ดำเนินชีวิตอย่างไร",
+                options: [
+                    "ให้ใช้จ่ายเงินทองอย่างประหยัดและรู้จักออม",
+                    "อย่าทำเลียนแบบคนที่มีฐานะหรือกำลังทรัพย์มากกว่าตนจนเดือดร้อน",
+                    "ให้มีความเมตตากรุณาต่อสัตว์ใหญ่",
+                    "อย่าอวดอ้างความสามารถของตนเองให้ผู้อื่นหมั่นไส้"
+                ],
+                correctIndex: 1,
+                explanation: "'เห็นช้างขี้อย่าขี้ตามช้าง' สอนให้รู้จักประมาณตน อย่าใช้จ่ายฟุ่มเฟือยเลียนแบบผู้ที่มีฐานะร่ำรวยกว่าตนเองค่ะ"
+            },
+            {
+                id: "p5_17", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "“พระอาทิตย์ชิงดวงพระจันทร์เด่น   ดาวกระเด็นใกล้เดือนดาราฉาย”",
+                question: "คำว่า “ดารา” ในบทประพันธ์ข้างต้นมีความหมายตรงกับข้อใด",
+                options: ["นักแสดง", "ดวงดาว", "ท้องฟ้า", "สายลม"],
+                correctIndex: 1,
+                explanation: "ในภาษาบาลี-สันสกฤตและในวรรณคดีไทย คำว่า 'ดารา' แปลว่า ดวงดาว ค่ะ"
+            },
+            {
+                id: "p5_18", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "วรรณคดีเรื่อง “ขุนช้างขุนแผน” ตอน กำเนิดพลายงาม",
+                question: "เมื่อพลายงามเดินทางไปถึงบ้านของย่าทองประศรี ย่าทองประศรีได้อบรมสั่งสอนสิ่งใดแก่พลายงามเป็นสำคัญ",
+                options: [
+                    "สอนการค้าขายและการเดินเรือสำเภา",
+                    "สอนอ่านเขียนหนังสือไทย ขอม และวิชาความรู้ต่างๆ เพื่อสืบทอดตระกูล",
+                    "สอนการทำเกษตรกรรมและเลี้ยงสัตว์",
+                    "สอนการแต่งกายและการใช้ชีวิตในราชสำนัก"
+                ],
+                correctIndex: 1,
+                explanation: "ย่าทองประศรีรักและเอ็นดูหลานชายมาก จึงตั้งใจสั่งสอนหนังสือไทย หนังสือขอม และวิชาความรู้ต่างๆ จนพลายงามมีความรู้ความสามารถค่ะ"
+            },
+            {
+                id: "p5_19", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "“น้ำเชี่ยวอย่าขวางเรือ” (โคลงโลกนิติ)",
+                question: "ข้อใดนำข้อคิดจากสำนวน “น้ำเชี่ยวอย่าขวางเรือ” ไปปรับใช้ได้เหมาะสมที่สุด",
+                options: [
+                    "ไม่พายเรือเล่นในแม่น้ำลำคลองช่วงฤดูน้ำหลาก",
+                    "ไม่เข้าไปโต้เถียงหรือขัดขวางผู้ที่กำลังโกรธจัดหรือมีอำนาจมากในขณะนั้น",
+                    "ควรฝึกว่ายน้ำให้แข็งแรงเพื่อป้องกันการจมน้ำ",
+                    "รู้จักช่วยเหลือเพื่อนที่กำลังประสบความเดือดร้อน"
+                ],
+                correctIndex: 1,
+                explanation: "'น้ำเชี่ยวอย่าขวางเรือ' หมายถึง อย่าเข้าไปขัดขวางเหตุการณ์ที่กำลังรุนแรงหรือคนที่มีอารมณ์โกรธจัด ควรรอให้สถานการณ์สงบลงก่อนค่ะ"
+            },
+            {
+                id: "p5_20", source: "practice", sourceLabel: "แนวข้อสอบมาตรฐาน",
+                strand: "สาระที่ 5 วรรณคดีและวรรณกรรม",
+                passage: "“เป็นมนุษย์สุดนิยมเพียงลมปาก   จะได้ยากโหยหิวเพราะชิวหา\nแม้นพูดดีมีคนเขาเมตตา   จะพูดจาจงพิเคราะห์ให้เหมาะความ”",
+                question: "คำว่า “ชิวหา” ในบทประพันธ์ข้างต้นมีความหมายตรงกับข้อใด",
+                options: ["ดวงตา", "ลิ้น (คำพูด)", "ใบหู", "ฝ่ามือ"],
+                correctIndex: 1,
+                explanation: "คำไวพจน์ในวรรณคดี: 'ชิวหา' แปลว่า ลิ้น ซึ่งในบริบทนี้สื่อถึงคำพูดของมนุษย์ค่ะ"
+            }
+        ];
+
+        // แก้ไขข้อ p4_12 ให้มีคำครบทั้ง 5 เสียงอย่างแม่นยำ 100%
+        DEFAULT_QUESTIONS.find(q => q.id === "p4_12").options = [
+            "กา ไก่ จ้อง น้อง หมา",
+            "ป้า ชอบ กิน ข้าว เหนียว",
+            "พี่ ชาย ไป ตลาด นัด",
+            "แม่ น้ำ เจ้า พระ ยา"
+        ];
+        DEFAULT_QUESTIONS.find(q => q.id === "p4_12").correctIndex = 0;
+        DEFAULT_QUESTIONS.find(q => q.id === "p4_12").explanation = "มาผันเสียงวรรณยุกต์กันค่ะ: กา (เสียงสามัญ), ไก่ (เสียงเอก), จ้อง (เสียงโท), น้อง (เสียงตรี), หมา (เสียงจัตวา) ครบทั้ง 5 เสียงพอดีเลยค่ะ!";
+
+        // --- 2. APP STATE & STORAGE KEYS ---
+        const STORAGE_BANK_KEY = 'pre_onet_thai_p6_bank_v3_100';
+        const STORAGE_NAME_KEY = 'pre_onet_thai_p6_student';
+        const STORAGE_SEEN_KEY = 'pre_onet_thai_p6_seen_ids_v1';
+
+        let questionBank = [];
+        let seenQuestionIds = new Set();
+        let selectedSource = 'all';     // 'all' | 'real' | 'practice'
+        let selectedStrand = 'all';     // 'all' | strand name
+        let selectedMode = 'practice';  // 'practice' | 'exam'
+        let selectedCount = 20;         // 10 | 20 | 30 | 50 | 100
+
+        // Active Quiz State
+        let currentQuiz = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timerInterval = null;
+        let secondsRemaining = 0;
+
+        // --- 3. INITIALIZATION ---
+        window.onload = function() {
+            loadQuestionBank();
+            loadSeenHistory();
+            const savedName = localStorage.getItem(STORAGE_NAME_KEY);
+            if (savedName) {
+                document.getElementById('student-name').value = savedName;
+            }
+            updateBankBadge();
+            updateSeenProgressUI();
+            updateAvailableCountHint();
+        };
+
+        function loadQuestionBank() {
+            try {
+                const stored = localStorage.getItem(STORAGE_BANK_KEY);
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        questionBank = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error("Error loading bank:", e);
+            }
+            questionBank = [...DEFAULT_QUESTIONS];
+            saveQuestionBank();
+        }
+
+        function saveQuestionBank() {
+            try {
+                localStorage.setItem(STORAGE_BANK_KEY, JSON.stringify(questionBank));
+                updateBankBadge();
+                updateSeenProgressUI();
+                updateAvailableCountHint();
+            } catch (e) {
+                showToast("ไม่สามารถบันทึกข้อมูลลงเครื่องได้", "error");
+            }
+        }
+
+        function loadSeenHistory() {
+            try {
+                const raw = localStorage.getItem(STORAGE_SEEN_KEY);
+                if (raw) {
+                    const arr = JSON.parse(raw);
+                    if (Array.isArray(arr)) {
+                        seenQuestionIds = new Set(arr);
+                    }
+                }
+            } catch (e) {
+                seenQuestionIds = new Set();
+            }
+        }
+
+        function saveSeenHistory() {
+            try {
+                localStorage.setItem(STORAGE_SEEN_KEY, JSON.stringify([...seenQuestionIds]));
+                updateSeenProgressUI();
+            } catch (e) {
+                console.error("Error saving seen history:", e);
+            }
+        }
+
+        function updateBankBadge() {
+            const total = questionBank.length;
+            document.getElementById('bank-count-badge').textContent = total;
+            const modalTotal = document.getElementById('modal-bank-total');
+            if (modalTotal) modalTotal.textContent = total;
+        }
+
+        function updateSeenProgressUI() {
+            const total = questionBank.length;
+            // Count only seen IDs that still exist in current bank
+            const validSeenCount = questionBank.filter(q => seenQuestionIds.has(q.id)).length;
+            const pct = total > 0 ? Math.min(100, Math.round((validSeenCount / total) * 100)) : 0;
+
+            const textEl = document.getElementById('seen-progress-text');
+            const barEl = document.getElementById('seen-progress-bar');
+            if (textEl) textEl.textContent = `${validSeenCount} / ${total} ข้อ (${pct}%)`;
+            if (barEl) barEl.style.width = `${pct}%`;
+        }
+
+        function getFilteredPool() {
+            const strandVal = document.getElementById('strand-filter').value;
+            return questionBank.filter(q => {
+                const matchSource = (selectedSource === 'all') || (q.source === selectedSource);
+                const matchStrand = (strandVal === 'all') || (q.strand === strandVal);
+                return matchSource && matchStrand;
+            });
+        }
+
+        function updateAvailableCountHint() {
+            const pool = getFilteredPool();
+            const unseenInPool = pool.filter(q => !seenQuestionIds.has(q.id)).length;
+            const hintEl = document.getElementById('available-pool-hint');
+            if (hintEl) {
+                hintEl.textContent = `ชุดนี้มี ${pool.length} ข้อ (ยังไม่ทำ ${unseenInPool} ข้อ)`;
+            }
+        }
+
+        // --- 4. HOME SCREEN SELECTIONS ---
+        function selectSource(src) {
+            selectedSource = src;
+            document.querySelectorAll('.source-btn').forEach(btn => {
+                if (btn.dataset.source === src) {
+                    btn.className = "source-btn py-2 px-1 rounded-xl text-[11px] font-bold border-2 border-purple-400 bg-purple-50 text-purple-700 transition leading-tight";
+                } else {
+                    btn.className = "source-btn py-2 px-1 rounded-xl text-[11px] font-bold border-2 border-slate-200 bg-white text-slate-600 transition leading-tight";
+                }
+            });
+            updateAvailableCountHint();
+        }
+
+        function selectQuestionCount(count) {
+            selectedCount = count;
+            document.querySelectorAll('.q-count-btn').forEach(btn => {
+                if (parseInt(btn.dataset.count) === count) {
+                    btn.className = "q-count-btn py-2 rounded-xl text-xs font-bold border-2 border-pink-400 bg-pink-50 text-pink-600 transition leading-tight";
+                } else {
+                    btn.className = "q-count-btn py-2 rounded-xl text-xs font-bold border-2 border-slate-200 bg-white text-slate-600 transition leading-tight";
+                }
+            });
+        }
+
+        function selectMode(mode) {
+            selectedMode = mode;
+            const practiceCard = document.getElementById('mode-card-practice');
+            const examCard = document.getElementById('mode-card-exam');
+            const checkPractice = document.getElementById('check-practice');
+            const checkExam = document.getElementById('check-exam');
+
+            if (mode === 'practice') {
+                practiceCard.className = "cursor-pointer rounded-2xl p-3 border-2 border-pink-400 bg-pink-50/70 transition relative";
+                examCard.className = "cursor-pointer rounded-2xl p-3 border-2 border-slate-200 bg-white/80 hover:border-blue-300 transition relative";
+                checkPractice.classList.remove('hidden');
+                checkExam.classList.add('hidden');
+            } else {
+                examCard.className = "cursor-pointer rounded-2xl p-3 border-2 border-blue-400 bg-blue-50/70 transition relative";
+                practiceCard.className = "cursor-pointer rounded-2xl p-3 border-2 border-slate-200 bg-white/80 hover:border-pink-300 transition relative";
+                checkExam.classList.remove('hidden');
+                checkPractice.classList.add('hidden');
+            }
+        }
+
+        function confirmResetHistory() {
+            openConfirmModal(
+                "รีเซ็ตประวัติการทำข้อสอบ?",
+                "ระบบจะล้างตัวนับข้อสอบที่เคยทำแล้ว เพื่อให้เริ่มเก็บสะสมใหม่ตั้งแต่ 0/100 ข้อค่ะ",
+                () => {
+                    seenQuestionIds.clear();
+                    saveSeenHistory();
+                    updateAvailableCountHint();
+                    closeConfirmModal();
+                    showToast("รีเซ็ตประวัติการทำข้อสอบเรียบร้อยแล้วค่ะ 🔄", "success");
+                }
+            );
+        }
+
+        // --- 5. SMART NON-REPEATING SHUFFLE & QUIZ START ---
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            if (nameInput) {
+                localStorage.setItem(STORAGE_NAME_KEY, nameInput);
+            }
+
+            const pool = getFilteredPool();
+            if (pool.length === 0) {
+                showToast("ไม่พบข้อสอบตามตัวกรองที่เลือก ลองเปลี่ยนตัวกรองนะคะ", "error");
+                return;
+            }
+
+            const actualCount = Math.min(selectedCount, pool.length);
+
+            // Smart Non-Repeating Selection:
+            // Prioritize questions not yet in seenQuestionIds
+            const unseenQuestions = shuffleArray(pool.filter(q => !seenQuestionIds.has(q.id)));
+            const seenQuestions = shuffleArray(pool.filter(q => seenQuestionIds.has(q.id)));
+
+            let pickedRaw = [];
+            if (unseenQuestions.length >= actualCount) {
+                pickedRaw = unseenQuestions.slice(0, actualCount);
+            } else {
+                // Take all remaining unseen questions, then fill the rest with shuffled seen ones
+                const neededMore = actualCount - unseenQuestions.length;
+                pickedRaw = [...unseenQuestions, ...seenQuestions.slice(0, neededMore)];
+                if (unseenQuestions.length > 0) {
+                    showToast(`ยินดีด้วย! ทำครบชุดนี้แล้ว ระบบสุ่มข้อทบทวนมาเติมให้ค่ะ 🎉`, "info");
+                }
+            }
+
+            // Shuffle final order AND shuffle choices within each question
+            currentQuiz = shuffleArray(pickedRaw).map(q => {
+                const indexedOptions = q.options.map((opt, idx) => ({ text: opt, isCorrect: idx === q.correctIndex }));
+                const shuffledOptions = shuffleArray(indexedOptions);
+                const newCorrectIndex = shuffledOptions.findIndex(o => o.isCorrect);
+                return {
+                    ...q,
+                    shuffledOptions: shuffledOptions.map(o => o.text),
+                    shuffledCorrectIndex: newCorrectIndex
+                };
+            });
+
+            currentIndex = 0;
+            userAnswers = new Array(currentQuiz.length).fill(null);
+
+            // Switch Screens
+            document.getElementById('screen-home').classList.add('hidden');
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+
+            document.getElementById('q-total').textContent = currentQuiz.length;
+
+            // Mode UI setup
+            if (selectedMode === 'exam') {
+                document.getElementById('timer-badge').classList.remove('hidden');
+                document.getElementById('practice-badge').classList.add('hidden');
+                document.getElementById('practice-score-pill').classList.add('hidden');
+                // 1.5 minutes per question (20 questions = 30 mins, matching real O-NET pace)
+                secondsRemaining = Math.ceil(currentQuiz.length * 90);
+                startTimer();
+            } else {
+                document.getElementById('timer-badge').classList.add('hidden');
+                document.getElementById('practice-badge').classList.remove('hidden');
+                document.getElementById('practice-score-pill').classList.remove('hidden');
+                updatePracticeScorePill();
+                stopTimer();
+            }
+
+            renderQuestion();
+        }
+
+        function startTimer() {
+            stopTimer();
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                secondsRemaining--;
+                updateTimerDisplay();
+                if (secondsRemaining <= 0) {
+                    stopTimer();
+                    showToast("หมดเวลาทำข้อสอบแล้วค่ะ ระบบกำลังตรวจคำตอบ...", "info");
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(secondsRemaining / 60);
+            const secs = secondsRemaining % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const timerText = document.getElementById('timer-text');
+            timerText.textContent = formatted;
+
+            const badge = document.getElementById('timer-badge');
+            if (secondsRemaining <= 60) {
+                badge.className = "bg-rose-100 border border-rose-300 text-rose-700 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 shadow-sm animate-pulse";
+            } else {
+                badge.className = "bg-amber-100 border border-amber-300 text-amber-800 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 shadow-sm";
+            }
+        }
+
+        function updatePracticeScorePill() {
+            let correctCount = 0;
+            currentQuiz.forEach((q, idx) => {
+                if (userAnswers[idx] !== null && userAnswers[idx] === q.shuffledCorrectIndex) {
+                    correctCount++;
+                }
+            });
+            document.getElementById('practice-score-pill').textContent = `ถูก ${correctCount}`;
+        }
+
+        // --- 6. RENDER QUESTION & HANDLE ANSWERS ---
+        function getStrandBadgeStyle(strand) {
+            if (strand.includes("สาระที่ 1")) return { icon: "📖", cls: "bg-blue-100 text-blue-700" };
+            if (strand.includes("สาระที่ 2")) return { icon: "✍️", cls: "bg-pink-100 text-pink-700" };
+            if (strand.includes("สาระที่ 3")) return { icon: "🎧", cls: "bg-amber-100 text-amber-700" };
+            if (strand.includes("สาระที่ 4")) return { icon: "🔤", cls: "bg-emerald-100 text-emerald-700" };
+            return { icon: "📜", cls: "bg-purple-100 text-purple-700" };
+        }
+
+        function renderQuestion() {
+            const q = currentQuiz[currentIndex];
+            const userChoice = userAnswers[currentIndex];
+            const isAnswered = userChoice !== null;
+
+            // Update Header & Progress Bar
+            document.getElementById('q-current').textContent = currentIndex + 1;
+            const progressPct = ((currentIndex + 1) / currentQuiz.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPct}%`;
+
+            // Strand Badge
+            const badgeStyle = getStrandBadgeStyle(q.strand);
+            const strandBadge = document.getElementById('q-strand-badge');
+            strandBadge.className = `inline-flex items-center gap-1 text-[11px] font-bold px-3 py-1 rounded-full ${badgeStyle.cls}`;
+            strandBadge.textContent = `${badgeStyle.icon} ${q.strand}`;
+
+            // Source Badge (Real O-NET vs Practice)
+            const sourceBadge = document.getElementById('q-source-badge');
+            if (q.source === 'real') {
+                sourceBadge.className = "inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300";
+                sourceBadge.textContent = `🏆 ${q.sourceLabel || 'ข้อสอบจริง สทศ.'}`;
+            } else {
+                sourceBadge.className = "inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 border border-sky-200";
+                sourceBadge.textContent = `✨ ${q.sourceLabel || 'แนวข้อสอบมาตรฐาน'}`;
+            }
+
+            // Passage Box
+            const passageBox = document.getElementById('q-passage-box');
+            if (q.passage && q.passage.trim() !== "") {
+                passageBox.textContent = q.passage;
+                passageBox.classList.remove('hidden');
+            } else {
+                passageBox.classList.add('hidden');
+            }
+
+            // Question Text
+            document.getElementById('q-text').textContent = `${currentIndex + 1}. ${q.question}`;
+
+            // Render Choices
+            const choicesContainer = document.getElementById('choices-container');
+            choicesContainer.innerHTML = '';
+            const thaiLabels = ['๑', '๒', '๓', '๔'];
+
+            q.shuffledOptions.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                let cardClass = "choice-card w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3 shadow-sm ";
+                let badgeClass = "w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ";
+                let statusIcon = "";
+
+                if (selectedMode === 'practice' && isAnswered) {
+                    btn.disabled = true;
+                    if (idx === q.shuffledCorrectIndex) {
+                        cardClass += "bg-emerald-50 border-emerald-400 text-emerald-900";
+                        badgeClass += "bg-emerald-500 text-white";
+                        statusIcon = `<span class="ml-auto text-lg">✅</span>`;
+                    } else if (idx === userChoice) {
+                        cardClass += "bg-rose-50 border-rose-400 text-rose-900";
+                        badgeClass += "bg-rose-500 text-white";
+                        statusIcon = `<span class="ml-auto text-lg">❌</span>`;
+                    } else {
+                        cardClass += "bg-white/60 border-slate-100 text-slate-400 opacity-70";
+                        badgeClass += "bg-slate-100 text-slate-400";
+                    }
+                } else {
+                    if (idx === userChoice) {
+                        cardClass += "bg-purple-50 border-purple-400 text-purple-900";
+                        badgeClass += "bg-purple-500 text-white";
+                    } else {
+                        cardClass += "bg-white/95 hover:bg-pink-50/40 border-slate-200/80 hover:border-pink-300 text-slate-700";
+                        badgeClass += "bg-slate-100 text-slate-600";
+                    }
+                }
+
+                btn.className = cardClass;
+                btn.innerHTML = `
+                    <span class="${badgeClass}">${thaiLabels[idx]}</span>
+                    <span class="text-sm sm:text-base font-medium leading-snug pt-0.5">${optText}</span>
+                    ${statusIcon}
+                `;
+                btn.onclick = () => selectAnswer(idx);
+                choicesContainer.appendChild(btn);
+            });
+
+            // Practice Mode Explanation Box
+            const expBox = document.getElementById('explanation-box');
+            if (selectedMode === 'practice' && isAnswered) {
+                const isCorrect = userChoice === q.shuffledCorrectIndex;
+                expBox.classList.remove('hidden');
+                if (isCorrect) {
+                    expBox.className = "rounded-3xl p-5 mb-4 border-2 border-emerald-300 bg-emerald-50/90 animate-pop";
+                    document.getElementById('exp-icon').textContent = "🎉";
+                    document.getElementById('exp-title').textContent = "เก่งมาก! ตอบถูกต้องค่ะ";
+                    document.getElementById('exp-title').className = "font-bold text-base text-emerald-700";
+                } else {
+                    expBox.className = "rounded-3xl p-5 mb-4 border-2 border-rose-300 bg-rose-50/90 animate-pop";
+                    document.getElementById('exp-icon').textContent = "💡";
+                    document.getElementById('exp-title').textContent = "ยังไม่ถูกนะ มาดูเฉลยกันค่ะ";
+                    document.getElementById('exp-title').className = "font-bold text-base text-rose-700";
+                }
+                document.getElementById('exp-content').textContent = q.explanation;
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // Navigation Buttons State
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+
+            if (selectedMode === 'exam' && currentIndex > 0) {
+                btnPrev.classList.remove('hidden');
+            } else {
+                btnPrev.classList.add('hidden');
+            }
+
+            btnNext.disabled = !isAnswered;
+            if (currentIndex === currentQuiz.length - 1) {
+                btnNext.textContent = "ส่งกระดาษคำตอบ 🏁";
+                btnNext.className = "flex-1 btn-3d bg-gradient-to-r from-emerald-500 to-teal-500 disabled:from-slate-300 disabled:to-slate-300 disabled:shadow-none text-white font-bold text-base py-3.5 rounded-2xl shadow-md transition";
+            } else {
+                btnNext.textContent = "ข้อถัดไป ▶";
+                btnNext.className = "flex-1 btn-3d bg-gradient-to-r from-purple-500 to-indigo-500 disabled:from-slate-300 disabled:to-slate-300 disabled:shadow-none text-white font-bold text-base py-3.5 rounded-2xl shadow-md transition";
+            }
+        }
+
+        function selectAnswer(choiceIdx) {
+            const q = currentQuiz[currentIndex];
+            if (selectedMode === 'practice' && userAnswers[currentIndex] !== null) {
+                return;
+            }
+
+            userAnswers[currentIndex] = choiceIdx;
+
+            // Record this question ID as seen so future rounds prioritize unseen questions
+            seenQuestionIds.add(q.id);
+            saveSeenHistory();
+
+            if (selectedMode === 'practice') {
+                updatePracticeScorePill();
+                const isCorrect = choiceIdx === q.shuffledCorrectIndex;
+                if (isCorrect) {
+                    triggerMiniConfetti();
+                } else {
+                    const container = document.getElementById('choices-container');
+                    container.classList.add('animate-shake');
+                    setTimeout(() => container.classList.remove('animate-shake'), 450);
+                }
+            }
+
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentQuiz.length - 1) {
+                currentIndex++;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                finishQuiz();
+            }
+        }
+
+        // --- 7. FINISH QUIZ & RESULTS ANALYTICS ---
+        function finishQuiz() {
+            stopTimer();
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-result').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Mark all questions in this quiz as seen (in case exam timed out)
+            currentQuiz.forEach(q => seenQuestionIds.add(q.id));
+            saveSeenHistory();
+            updateAvailableCountHint();
+
+            const studentName = document.getElementById('student-name').value.trim() || "คนเก่ง ป.6";
+            document.getElementById('result-student-name').textContent = studentName;
+
+            // Calculate Total Score & Strand Breakdown
+            let totalCorrect = 0;
+            const strandStats = {};
+
+            currentQuiz.forEach((q, idx) => {
+                const isCorrect = userAnswers[idx] === q.shuffledCorrectIndex;
+                if (isCorrect) totalCorrect++;
+
+                if (!strandStats[q.strand]) {
+                    strandStats[q.strand] = { total: 0, correct: 0 };
+                }
+                strandStats[q.strand].total++;
+                if (isCorrect) strandStats[q.strand].correct++;
+            });
+
+            const totalQuestions = currentQuiz.length;
+            const percent = Math.round((totalCorrect / totalQuestions) * 100);
+
+            document.getElementById('result-score').textContent = totalCorrect;
+            document.getElementById('result-total').textContent = totalQuestions;
+            document.getElementById('result-percent').textContent = `${percent}%`;
+            document.getElementById('wrong-count-label').textContent = totalQuestions - totalCorrect;
+
+            // Update cumulative counter on result screen
+            const validSeenCount = questionBank.filter(q => seenQuestionIds.has(q.id)).length;
+            document.getElementById('result-seen-count').textContent = `${validSeenCount} / ${questionBank.length}`;
+
+            // Stars & Encouragement
+            const starsEl = document.getElementById('result-stars');
+            const encEl = document.getElementById('result-encouragement');
+            if (percent >= 80) {
+                starsEl.innerHTML = `<span>⭐</span><span>⭐</span><span>⭐</span>`;
+                encEl.textContent = "สุดยอดไปเลย! พร้อมลงสนามสอบ O-NET จริงแล้วค่ะ 🏆";
+                triggerCelebrationConfetti();
+            } else if (percent >= 50) {
+                starsEl.innerHTML = `<span>⭐</span><span>⭐</span><span class="opacity-30">⭐</span>`;
+                encEl.textContent = "ทำได้ดีมากค่ะ ทบทวนข้อที่พลาดอีกนิด เต็มร้อยแน่นอน! 💪";
+            } else {
+                starsEl.innerHTML = `<span>⭐</span><span class="opacity-30">⭐</span><span class="opacity-30">⭐</span>`;
+                encEl.textContent = "ไม่เป็นไรนะคนเก่ง ลองอ่านเฉลยด้านล่างแล้วมาสู้กันใหม่ค่ะ ✌️";
+            }
+
+            // Render Strand Breakdown
+            const breakdownList = document.getElementById('strand-breakdown-list');
+            breakdownList.innerHTML = '';
+            Object.keys(strandStats).forEach(strand => {
+                const stat = strandStats[strand];
+                const sPct = Math.round((stat.correct / stat.total) * 100);
+                let barColor = "bg-emerald-400";
+                if (sPct < 50) barColor = "bg-rose-400";
+                else if (sPct < 80) barColor = "bg-amber-400";
+
+                const item = document.createElement('div');
+                item.innerHTML = `
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                        <span class="text-slate-700 truncate pr-2">${strand}</span>
+                        <span class="text-slate-600 shrink-0">${stat.correct}/${stat.total} ข้อ (${sPct}%)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full ${barColor} rounded-full transition-all duration-700" style="width: ${sPct}%"></div>
+                    </div>
+                `;
+                breakdownList.appendChild(item);
+            });
+
+            // Render Detailed Answer Key
+            filterReview('all');
+        }
+
+        function filterReview(filterType) {
+            const btnAll = document.getElementById('filter-all');
+            const btnWrong = document.getElementById('filter-wrong');
+            if (filterType === 'all') {
+                btnAll.className = "px-3 py-1 rounded-lg bg-white text-purple-600 shadow-sm transition";
+                btnWrong.className = "px-3 py-1 rounded-lg text-slate-500 transition";
+            } else {
+                btnWrong.className = "px-3 py-1 rounded-lg bg-white text-rose-600 shadow-sm transition";
+                btnAll.className = "px-3 py-1 rounded-lg text-slate-500 transition";
+            }
+
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+            const thaiLabels = ['๑', '๒', '๓', '๔'];
+
+            let shownCount = 0;
+            currentQuiz.forEach((q, idx) => {
+                const userChoice = userAnswers[idx];
+                const isCorrect = userChoice === q.shuffledCorrectIndex;
+
+                if (filterType === 'wrong' && isCorrect) return;
+                shownCount++;
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border-2 ${isCorrect ? 'bg-emerald-50/40 border-emerald-200' : 'bg-rose-50/40 border-rose-200'}`;
+
+                const userAnswerText = userChoice !== null
+                    ? `${thaiLabels[userChoice]}. ${q.shuffledOptions[userChoice]}`
+                    : "ไม่ได้ตอบ";
+                const correctAnswerText = `${thaiLabels[q.shuffledCorrectIndex]}. ${q.shuffledOptions[q.shuffledCorrectIndex]}`;
+
+                const sourcePill = q.source === 'real'
+                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">🏆 ${q.sourceLabel || 'ข้อสอบจริง สทศ.'}</span>`
+                    : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">✨ ${q.sourceLabel || 'แนวข้อสอบ'}</span>`;
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                                ${isCorrect ? '✅ ข้อ ' + (idx + 1) + ' ถูก' : '❌ ข้อ ' + (idx + 1) + ' ผิด'}
+                            </span>
+                            ${sourcePill}
+                        </div>
+                        <span class="text-[10px] text-slate-400 font-medium">${q.strand}</span>
+                    </div>
+                    ${q.passage ? `<div class="p-2.5 mb-2 rounded-xl bg-amber-50/80 border border-amber-200/70 text-xs font-reading text-slate-700 whitespace-pre-line">${q.passage}</div>` : ''}
+                    <p class="text-xs sm:text-sm font-semibold text-slate-800 mb-2.5 whitespace-pre-line">${q.question}</p>
+                    <div class="space-y-1 text-xs mb-2.5">
+                        <div class="${isCorrect ? 'text-emerald-700 font-semibold' : 'text-rose-600 font-semibold'}">
+                            คำตอบของหนู : ${userAnswerText}
+                        </div>
+                        ${!isCorrect ? `<div class="text-emerald-700 font-bold">คำตอบที่ถูกต้อง : ${correctAnswerText}</div>` : ''}
+                    </div>
+                    <div class="bg-white/90 p-3 rounded-xl text-xs text-slate-600 font-reading border border-slate-100">
+                        <span class="font-bold text-purple-600 font-sans">💡 เฉลย: </span>${q.explanation}
+                    </div>
+                `;
+                reviewList.appendChild(card);
+            });
+
+            if (shownCount === 0) {
+                reviewList.innerHTML = `
+                    <div class="text-center py-6 text-slate-400 text-xs">
+                        <div class="text-3xl mb-1">🎉</div>
+                        สุดยอดมาก! ไม่มีข้อที่ตอบผิดเลยค่ะ
+                    </div>
+                `;
+            }
+        }
+
+        // --- 8. NAVIGATION & MODALS ---
+        function goHome() {
+            stopTimer();
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-home').classList.remove('hidden');
+            updateSeenProgressUI();
+            updateAvailableCountHint();
+        }
+
+        function confirmQuitQuiz() {
+            openConfirmModal(
+                "ออกจากห้องสอบ?",
+                "หากออกจากห้องสอบตอนนี้ คะแนนในรอบนี้จะไม่ถูกบันทึกนะคะ",
+                () => {
+                    closeConfirmModal();
+                    goHome();
+                }
+            );
+        }
+
+        function openConfirmModal(title, msg, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-msg').textContent = msg;
+            const yesBtn = document.getElementById('confirm-yes-btn');
+            yesBtn.onclick = onConfirm;
+            document.getElementById('modal-confirm').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('modal-confirm').classList.add('hidden');
+        }
+
+        // --- 9. MANAGE QUESTION BANK MODAL ---
+        function openManageModal() {
+            document.getElementById('modal-bank-total').textContent = questionBank.length;
+            document.getElementById('modal-manage').classList.remove('hidden');
+        }
+
+        function closeManageModal() {
+            document.getElementById('modal-manage').classList.add('hidden');
+        }
+
+        function switchManageTab(tab) {
+            const formTab = document.getElementById('manage-tab-form');
+            const jsonTab = document.getElementById('manage-tab-json');
+            const btnForm = document.getElementById('tab-btn-form');
+            const btnJson = document.getElementById('tab-btn-json');
+
+            if (tab === 'form') {
+                formTab.classList.remove('hidden');
+                jsonTab.classList.add('hidden');
+                btnForm.className = "flex-1 py-2 rounded-lg bg-white text-pink-600 shadow-sm";
+                btnJson.className = "flex-1 py-2 rounded-lg text-slate-500";
+            } else {
+                jsonTab.classList.remove('hidden');
+                formTab.classList.add('hidden');
+                btnJson.className = "flex-1 py-2 rounded-lg bg-white text-purple-600 shadow-sm";
+                btnForm.className = "flex-1 py-2 rounded-lg text-slate-500";
+            }
+        }
+
+        function addCustomQuestion() {
+            const source = document.getElementById('new-q-source').value;
+            const sourceLabel = document.getElementById('new-q-label').value.trim() || (source === 'real' ? 'ข้อสอบจริง สทศ.' : 'แนวข้อสอบเพิ่มเติม');
+            const strand = document.getElementById('new-q-strand').value;
+            const passage = document.getElementById('new-q-passage').value.trim();
+            const question = document.getElementById('new-q-text').value.trim();
+            const opt0 = document.getElementById('new-q-opt0').value.trim();
+            const opt1 = document.getElementById('new-q-opt1').value.trim();
+            const opt2 = document.getElementById('new-q-opt2').value.trim();
+            const opt3 = document.getElementById('new-q-opt3').value.trim();
+            const explanation = document.getElementById('new-q-exp').value.trim();
+            const correctRadio = document.querySelector('input[name="new-q-correct"]:checked');
+            const correctIndex = correctRadio ? parseInt(correctRadio.value) : 0;
+
+            if (!question || !opt0 || !opt1 || !opt2 || !opt3 || !explanation) {
+                showToast("กรุณากรอกคำถาม ตัวเลือกทั้ง 4 ข้อ และคำอธิบายให้ครบถ้วนค่ะ", "error");
+                return;
+            }
+
+            const newQ = {
+                id: "custom_" + Date.now(),
+                source,
+                sourceLabel,
+                strand,
+                passage,
+                question,
+                options: [opt0, opt1, opt2, opt3],
+                correctIndex,
+                explanation
+            };
+
+            questionBank.unshift(newQ);
+            saveQuestionBank();
+
+            // Clear form
+            document.getElementById('new-q-label').value = '';
+            document.getElementById('new-q-passage').value = '';
+            document.getElementById('new-q-text').value = '';
+            document.getElementById('new-q-opt0').value = '';
+            document.getElementById('new-q-opt1').value = '';
+            document.getElementById('new-q-opt2').value = '';
+            document.getElementById('new-q-opt3').value = '';
+            document.getElementById('new-q-exp').value = '';
+
+            showToast("เพิ่มข้อสอบใหม่ลงคลังเรียบร้อยแล้วค่ะ 🎉", "success");
+            closeManageModal();
+        }
+
+        function exportCurrentBank() {
+            const area = document.getElementById('json-input-area');
+            area.value = JSON.stringify(questionBank, null, 2);
+            area.select();
+            try {
+                document.execCommand('copy');
+                showToast("คัดลอกโค้ด JSON คลังข้อสอบทั้งหมดลงคลิปบอร์ดแล้วค่ะ 📋", "success");
+            } catch (e) {
+                showToast("แสดงโค้ด JSON ในช่องด้านบนแล้วค่ะ", "info");
+            }
+        }
+
+        function importJsonQuestions() {
+            const raw = document.getElementById('json-input-area').value.trim();
+            if (!raw) {
+                showToast("กรุณาวางข้อมูล JSON ก่อนกดนำเข้าค่ะ", "error");
+                return;
+            }
+            try {
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed) || parsed.length === 0) {
+                    throw new Error("Invalid format");
+                }
+                let addedCount = 0;
+                parsed.forEach((item, i) => {
+                    if (item.question && Array.isArray(item.options) && item.options.length === 4 && typeof item.correctIndex === 'number') {
+                        questionBank.unshift({
+                            id: item.id || ("imp_" + Date.now() + "_" + i),
+                            source: item.source === 'real' ? 'real' : 'practice',
+                            sourceLabel: item.sourceLabel || (item.source === 'real' ? 'ข้อสอบจริง สทศ.' : 'แนวข้อสอบนำเข้า'),
+                            strand: item.strand || "สาระที่ 1 การอ่าน",
+                            passage: item.passage || "",
+                            question: item.question,
+                            options: item.options,
+                            correctIndex: item.correctIndex,
+                            explanation: item.explanation || "ดูคำตอบที่ถูกต้องด้านบน"
+                        });
+                        addedCount++;
+                    }
+                });
+                if (addedCount > 0) {
+                    saveQuestionBank();
+                    showToast(`นำเข้าข้อสอบสำเร็จจำนวน ${addedCount} ข้อค่ะ 🎉`, "success");
+                    closeManageModal();
+                } else {
+                    showToast("รูปแบบข้อมูล JSON ไม่ถูกต้อง กรุณาตรวจสอบอีกครั้งค่ะ", "error");
+                }
+            } catch (e) {
+                showToast("รูปแบบ JSON ไม่ถูกต้อง กรุณาตรวจสอบวงเล็บและเครื่องหมายคำพูดค่ะ", "error");
+            }
+        }
+
+        function resetDefaultBank() {
+            openConfirmModal(
+                "รีเซ็ตคลังข้อสอบ?",
+                "ข้อสอบที่เพิ่มเองจะถูกลบ และคืนค่ากลับเป็นคลังข้อสอบมาตรฐาน 100 ข้อตั้งต้น",
+                () => {
+                    questionBank = [...DEFAULT_QUESTIONS];
+                    saveQuestionBank();
+                    closeConfirmModal();
+                    closeManageModal();
+                    showToast("คืนค่าคลังข้อสอบ 100 ข้อเรียบร้อยแล้วค่ะ ✨", "success");
+                }
+            );
+        }
+
+        // --- 10. TOAST & CONFETTI EFFECTS ---
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            let bgClass = "bg-slate-800 text-white";
+            if (type === "success") bgClass = "bg-emerald-600 text-white";
+            if (type === "error") bgClass = "bg-rose-600 text-white";
+
+            toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-lg text-xs font-semibold text-center animate-pop`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        function triggerMiniConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 35,
+                    spread: 55,
+                    origin: { y: 0.7 },
+                    colors: ['#FF85A1', '#FFD54F', '#4DB6AC', '#9575CD']
+                });
+            }
+        }
+
+        function triggerCelebrationConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 90,
+                    spread: 80,
+                    origin: { y: 0.6 },
+                    colors: ['#FF85A1', '#FFD54F', '#4DB6AC', '#64B5F6', '#9575CD']
+                });
+            }
+        }
+    </script>
+</body>
+</html>
